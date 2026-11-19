@@ -21,6 +21,3 @@ Requirements: Windows 10 1809+, Visual Studio 2022 17.12+ (or 2026) with the **W
 CLI: `dotnet build Veggify/Veggify.csproj -p:Platform=x64`
 
 Internet access is needed at runtime (Nominatim + Open-Meteo).
-
-## Optional
-Put a field photo at `Veggify/Assets/field.jpg` and replace the gradient in `MainWindow.xaml` with an `ImageBrush` to match the mockup.
