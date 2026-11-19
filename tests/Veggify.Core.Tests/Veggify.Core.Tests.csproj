@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Headless tests for all non-UI logic: chunking, contours, weather parsing, renderer. Run with dotnet run and the project path. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Veggify</RootNamespace>
+    <UseAppHost>false</UseAppHost>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Veggify/Models/**/*.cs" />
+    <Compile Include="../../Veggify/Rules/**/*.cs" />
+    <Compile Include="../../Veggify/Services/**/*.cs" />
+    <Compile Include="../../Veggify/Rendering/**/*.cs" />
+    <Compile Include="../../Veggify/ViewModels/PlanningSession.cs" />
+  </ItemGroup>
+</Project>

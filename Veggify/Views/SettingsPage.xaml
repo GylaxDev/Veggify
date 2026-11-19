@@ -1,0 +1,175 @@
+<Page
+    x:Class="Veggify.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ctl="using:Veggify.Views.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="48,4,32,40" Spacing="20" MaxWidth="1000">
+            <Grid Margin="0,4,0,4">
+                <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
+                    <Border Width="52" Height="52" CornerRadius="16" Background="#FAF5EE">
+                        <ctl:LucideIcon IconName="settings" Size="26" Foreground="#202124" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Settings" FontSize="32" FontWeight="Medium" />
+                        <TextBlock Text="Defaults, data sources and storage. Changes are saved automatically." FontSize="14" Foreground="#5F6368" />
+                    </StackPanel>
+                </StackPanel>
+                <Button HorizontalAlignment="Right" VerticalAlignment="Center" Height="44" Padding="20,0" CornerRadius="22" Click="Reset_Click">
+                    <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="rotate-ccw" Size="18" VerticalAlignment="Center" /><TextBlock Text="Reset to defaults" VerticalAlignment="Center" /></StackPanel>
+                </Button>
+            </Grid>
+
+            <!-- General -->
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <ctl:CardHeader Icon="layout-panel-left" Title="General" />
+                    <ctl:SettingRow Title="Open on" Description="The page shown when Veggify starts.">
+                        <ComboBox x:Name="StartBox" Width="220" SelectionChanged="StartBox_Changed">
+                            <x:String>Home</x:String><x:String>Plants</x:String><x:String>Weather</x:String><x:String>Inventory</x:String><x:String>Reports</x:String>
+                        </ComboBox>
+                    </ctl:SettingRow>
+                    <ctl:SettingRow Title="Reopen the last analysed place" Description="Start where you left off. When off, the default place below is used.">
+                        <ToggleSwitch x:Name="RememberSwitch" OnContent="" OffContent="" Toggled="Remember_Toggled" />
+                    </ctl:SettingRow>
+                    <ctl:SettingRow Title="Default place" Description="">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <TextBlock x:Name="DefaultPlaceText" VerticalAlignment="Center" Foreground="#5F6368" MaxWidth="260" TextTrimming="CharacterEllipsis" />
+                            <Button Content="Use current place" Click="UseCurrent_Click" CornerRadius="18" />
+                            <Button Content="Clear" Click="ClearDefault_Click" CornerRadius="18" />
+                        </StackPanel>
+                    </ctl:SettingRow>
+                </StackPanel>
+            </Border>
+
+            <!-- Terrain -->
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <ctl:CardHeader Icon="mountain" Title="Terrain and map" />
+                    <ctl:SettingRow Title="Resolution" Description="Finer cells show more detail but need more downloads.">
+                        <ComboBox x:Name="ResBox" Width="220" SelectionChanged="Res_Changed">
+                            <x:String>Fine · 100 m cells</x:String><x:String>Standard · 200 m cells</x:String><x:String>Coarse · 400 m cells</x:String>
+                        </ComboBox>
+                    </ctl:SettingRow>
+                    <ctl:SettingRow Title="Area size" Description="Chunks per side. The analysed square grows with this number.">
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <Slider x:Name="ChunkSlider" Width="200" Minimum="1" Maximum="9" StepFrequency="1" ValueChanged="Chunks_Changed" />
+                            <TextBlock x:Name="ChunkValue" Width="150" VerticalAlignment="Center" Foreground="#5F6368" />
+                        </StackPanel>
+                    </ctl:SettingRow>
+                    <ctl:SettingRow Title="Start in 3D" Description="Off opens the flat topographic map instead.">
+                        <ToggleSwitch x:Name="Start3DSwitch" OnContent="" OffContent="" Toggled="Start3D_Toggled" />
+                    </ctl:SettingRow>
+                    <ctl:SettingRow Title="Colour by crop suitability" Description="Paint the terrain with the selected crop's suitability instead of elevation.">
+                        <ToggleSwitch x:Name="SuitSwitch" OnContent="" OffContent="" Toggled="Suit_Toggled" />
+                    </ctl:SettingRow>
+                    <ctl:SettingRow Title="Automatic height exaggeration" Description="Picks a vertical scale that makes flat areas readable.">
+                        <ToggleSwitch x:Name="AutoExagSwitch" OnContent="" OffContent="" Toggled="AutoExag_Toggled" />
+                    </ctl:SettingRow>
+                    <ctl:SettingRow Title="Height exaggeration" Description="Used when automatic is off.">
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <Slider x:Name="ExagSlider" Width="200" Minimum="1" Maximum="10" StepFrequency="0.5" ValueChanged="Exag_Changed" />
+                            <TextBlock x:Name="ExagValue" Width="40" VerticalAlignment="Center" Foreground="#5F6368" />
+                        </StackPanel>
+                    </ctl:SettingRow>
+                    <ctl:SettingRow Title="Contour lines" Description="">
+                        <ToggleSwitch x:Name="ContourSwitch" OnContent="" OffContent="" Toggled="Contour_Toggled" />
+                    </ctl:SettingRow>
+                    <ctl:SettingRow Title="Contour interval" Description="">
+                        <ComboBox x:Name="IntervalBox" Width="220" SelectionChanged="Interval_Changed">
+                            <x:String>Automatic</x:String><x:String>10 m</x:String><x:String>25 m</x:String><x:String>50 m</x:String><x:String>100 m</x:String><x:String>250 m</x:String><x:String>500 m</x:String>
+                        </ComboBox>
+                    </ctl:SettingRow>
+                    <ctl:SettingRow Title="Elevation labels" Description="">
+                        <ToggleSwitch x:Name="LabelSwitch" OnContent="" OffContent="" Toggled="Label_Toggled" />
+                    </ctl:SettingRow>
+                    <ctl:SettingRow Title="Chunk borders" Description="Outline each downloaded tile on the terrain.">
+                        <ToggleSwitch x:Name="BorderSwitch" OnContent="" OffContent="" Toggled="Border_Toggled" />
+                    </ctl:SettingRow>
+                </StackPanel>
+            </Border>
+
+            <!-- Data sources -->
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <ctl:CardHeader Icon="globe" Title="Data sources" />
+                    <ctl:SettingRow Title="Preferred elevation service" Description="Tried first; the others are used automatically if it fails or rate-limits.">
+                        <ComboBox x:Name="SourceBox" Width="220" SelectionChanged="Source_Changed">
+                            <x:String>Automatic</x:String><x:String>Open-Meteo</x:String><x:String>OpenTopoData</x:String><x:String>Open-Elevation</x:String>
+                        </ComboBox>
+                    </ctl:SettingRow>
+                    <ctl:SettingRow Title="Test connections" Description="Checks every service Veggify uses and shows how fast each answers.">
+                        <Button x:Name="TestButton" Click="Test_Click" CornerRadius="18" Padding="18,8">
+                            <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="wifi" Size="16" VerticalAlignment="Center" /><TextBlock Text="Run test" VerticalAlignment="Center" /></StackPanel>
+                        </Button>
+                    </ctl:SettingRow>
+                    <StackPanel x:Name="TestResults" Spacing="2" Margin="0,8,0,0" />
+                </StackPanel>
+            </Border>
+
+            <!-- Places -->
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <ctl:CardHeader Icon="star" Title="Saved places" />
+                    <StackPanel x:Name="PlacesHost" Margin="0,10,0,0" />
+                    <TextBlock x:Name="NoPlacesText" Text="No saved places yet. Use the star in the Plants page to save the current place." Foreground="#5F6368" TextWrapping="Wrap" Margin="0,8,0,0" />
+                    <Button Margin="0,14,0,0" Click="AddCurrent_Click" CornerRadius="18" Padding="18,8">
+                        <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="map-pin-plus" Size="16" VerticalAlignment="Center" /><TextBlock Text="Save current place" VerticalAlignment="Center" /></StackPanel>
+                    </Button>
+                </StackPanel>
+            </Border>
+
+            <!-- Storage -->
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <ctl:CardHeader Icon="database" Title="Storage" />
+                    <ctl:SettingRow Title="Terrain cache" Description="Downloaded elevation chunks are kept on disk so repeat visits are instant and free.">
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <TextBlock x:Name="CacheText" VerticalAlignment="Center" Foreground="#5F6368" />
+                            <Button Click="ClearCache_Click" CornerRadius="18" Padding="18,8">
+                                <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="trash-2" Size="16" VerticalAlignment="Center" /><TextBlock Text="Clear" VerticalAlignment="Center" /></StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </ctl:SettingRow>
+                    <ctl:SettingRow Title="Data folder" Description="Settings, cache and the network log live here.">
+                        <Button Click="OpenFolder_Click" CornerRadius="18" Padding="18,8">
+                            <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="folder-open" Size="16" VerticalAlignment="Center" /><TextBlock Text="Open folder" VerticalAlignment="Center" /></StackPanel>
+                        </Button>
+                    </ctl:SettingRow>
+                    <ctl:SettingRow Title="Network log" Description="Every request and fallback, useful when data will not load.">
+                        <Button Click="OpenLog_Click" CornerRadius="18" Padding="18,8">
+                            <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="external-link" Size="16" VerticalAlignment="Center" /><TextBlock Text="Open log" VerticalAlignment="Center" /></StackPanel>
+                        </Button>
+                    </ctl:SettingRow>
+                </StackPanel>
+            </Border>
+
+            <!-- Shortcuts -->
+            <Border Style="{StaticResource Card}">
+                <StackPanel Spacing="8">
+                    <ctl:CardHeader Icon="keyboard" Title="Keyboard shortcuts" />
+                    <Grid ColumnSpacing="40" RowSpacing="6" Margin="0,8,0,0">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="220" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="Ctrl + K" FontWeight="SemiBold" /><TextBlock Grid.Column="1" Text="Search for a place" Foreground="#5F6368" />
+                        <TextBlock Grid.Row="1" Text="Ctrl + 1 … 5" FontWeight="SemiBold" /><TextBlock Grid.Row="1" Grid.Column="1" Text="Home, Plants, Weather, Inventory, Reports" Foreground="#5F6368" />
+                        <TextBlock Grid.Row="2" Text="Ctrl + ," FontWeight="SemiBold" /><TextBlock Grid.Row="2" Grid.Column="1" Text="Open settings" Foreground="#5F6368" />
+                        <TextBlock Grid.Row="3" Text="F5" FontWeight="SemiBold" /><TextBlock Grid.Row="3" Grid.Column="1" Text="Reload data for the current place" Foreground="#5F6368" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- About -->
+            <Border Style="{StaticResource Card}">
+                <StackPanel Spacing="8">
+                    <ctl:CardHeader Icon="info" Title="About" />
+                    <TextBlock Text="Veggify · crop planting planner" FontSize="16" FontWeight="Medium" Margin="0,8,0,0" />
+                    <TextBlock TextWrapping="Wrap" Foreground="#5F6368" LineHeight="22"
+                               Text="Elevation: Open-Meteo, OpenTopoData (SRTM) and Open-Elevation. Climate: Open-Meteo archive and NASA POWER. Weather: Open-Meteo and MET Norway. Place search and maps: © OpenStreetMap contributors. Icons: Lucide (ISC). Font: Figtree (SIL Open Font License)." />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

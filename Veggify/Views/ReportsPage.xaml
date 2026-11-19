@@ -1,0 +1,45 @@
+<Page
+    x:Class="Veggify.Views.ReportsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ctl="using:Veggify.Views.Controls">
+    <Grid Margin="48,4,32,28">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid Margin="0,4,0,20">
+            <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
+                <Border Width="52" Height="52" CornerRadius="16" Background="#FAF5EE">
+                    <ctl:LucideIcon IconName="file-text" Size="26" Foreground="#202124" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Reports" FontSize="32" FontWeight="Medium" />
+                    <TextBlock Text="The planting plan for the analysed site as plain text you can copy or save." FontSize="14" Foreground="#5F6368" />
+                </StackPanel>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <Button Click="Refresh_Click" Height="44" Padding="20,0" CornerRadius="22">
+                            <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="refresh-cw" Size="18" VerticalAlignment="Center" /><TextBlock Text="Refresh" VerticalAlignment="Center" /></StackPanel>
+                        </Button>
+                        <Button Click="Copy_Click" Height="44" Padding="20,0" CornerRadius="22">
+                            <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="copy" Size="18" VerticalAlignment="Center" /><TextBlock Text="Copy" VerticalAlignment="Center" /></StackPanel>
+                        </Button>
+                        <Button Click="Save_Click" Height="44" Padding="20,0" CornerRadius="22" Style="{StaticResource AccentButtonStyle}">
+                            <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="save" Size="18" Foreground="White" VerticalAlignment="Center" /><TextBlock Text="Save to Documents" Foreground="White" VerticalAlignment="Center" /></StackPanel>
+                        </Button>
+                    </StackPanel>
+        </Grid>
+        <Border Grid.Row="1" Style="{StaticResource Card}">
+            <Grid RowSpacing="12">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBox x:Name="ReportBox" Grid.Row="0" Background="#F7F7F7" BorderBrush="#E3E3E3" IsReadOnly="True" AcceptsReturn="True" TextWrapping="NoWrap"
+                         FontFamily="Consolas" FontSize="13" ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.HorizontalScrollBarVisibility="Auto" />
+                <TextBlock x:Name="InfoText" Grid.Row="1" FontSize="12" Foreground="#5F6368" />
+            </Grid>
+        </Border>
+    </Grid>
+</Page>

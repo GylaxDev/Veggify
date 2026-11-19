@@ -1,0 +1,87 @@
+<Page
+    x:Class="Veggify.Views.InventoryPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ctl="using:Veggify.Views.Controls"
+    xmlns:m="using:Veggify.Models">
+    <Grid Margin="48,4,32,28" RowSpacing="0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid Margin="0,4,0,20">
+            <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
+                <Border Width="52" Height="52" CornerRadius="16" Background="#FAF5EE">
+                    <ctl:LucideIcon IconName="package" Size="26" Foreground="#202124" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Inventory" FontSize="32" FontWeight="Medium" />
+                    <TextBlock Text="Seeds, fertilizer, pesticide and tools on hand, with their stock value." FontSize="14" Foreground="#5F6368" />
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+        <Grid Grid.Row="1" ColumnSpacing="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="360" />
+        </Grid.ColumnDefinitions>
+
+        <Border Style="{StaticResource Card}">
+            <Grid RowSpacing="12">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <ctl:CardHeader Icon="package-open" Title="Stock" />
+                <ListView x:Name="ItemsList" Grid.Row="1">
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="m:InventoryItem">
+                            <Grid Padding="0,6" ColumnSpacing="14">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Border Width="44" Height="44" CornerRadius="14" Background="#FAF5EE">
+                                    <ctl:LucideIcon IconName="{x:Bind IconName}" Size="22" Foreground="#202124" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Text="{x:Bind Name}" FontSize="16" />
+                                    <TextBlock Text="{x:Bind Subtitle}" FontSize="13" Foreground="#5F6368" />
+                                </StackPanel>
+                                <TextBlock Grid.Column="2" Text="{x:Bind ValueText}" FontSize="16" FontWeight="Medium" VerticalAlignment="Center" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+                <Border Grid.Row="2" Background="#F7F7F7" BorderBrush="#E3E3E3" BorderThickness="1" CornerRadius="16" Padding="18,12">
+                    <TextBlock x:Name="TotalText" FontSize="15" FontWeight="Medium" />
+                </Border>
+            </Grid>
+        </Border>
+
+        <Border Style="{StaticResource Card}" Grid.Column="1" VerticalAlignment="Top">
+            <StackPanel Spacing="12">
+                <ctl:CardHeader Icon="plus" Title="Add or remove item" />
+                <TextBox x:Name="NameBox" Header="Name" />
+                <ComboBox x:Name="CategoryBox" Header="Category" HorizontalAlignment="Stretch" SelectedIndex="0">
+                    <x:String>Seed</x:String>
+                    <x:String>Fertilizer</x:String>
+                    <x:String>Pesticide</x:String>
+                    <x:String>Tool</x:String>
+                </ComboBox>
+                <NumberBox x:Name="QtyBox" Header="Quantity" Value="1" Minimum="0" SpinButtonPlacementMode="Inline" />
+                <TextBox x:Name="UnitBox" Header="Unit" Text="kg" />
+                <NumberBox x:Name="CostBox" Header="Cost per unit (Rp)" Value="0" Minimum="0" />
+                <Button Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Stretch" Click="Add_Click">
+                        <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="plus" Size="16" VerticalAlignment="Center" /><TextBlock Text="Add item" VerticalAlignment="Center" /></StackPanel>
+                    </Button>
+                <Button HorizontalAlignment="Stretch" Click="Remove_Click">
+                        <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="trash-2" Size="16" VerticalAlignment="Center" /><TextBlock Text="Remove selected" VerticalAlignment="Center" /></StackPanel>
+                    </Button>
+            </StackPanel>
+        </Border>
+        </Grid>
+    </Grid>
+</Page>

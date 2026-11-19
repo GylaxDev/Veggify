@@ -1,0 +1,15 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+    <Platform Name="ARM64" />
+  </Configurations>
+  <Folder Name="/docs/">
+    <File Path="docs/UseCase.md" />
+    <File Path="docs/ClassDiagram.md" />
+    <File Path="docs/DataStructure.md" />
+  </Folder>
+  <Project Path="Veggify/Veggify.csproj">
+    <Platform Solution="Debug|x64" Project="x64" />
+  </Project>
+</Solution>
