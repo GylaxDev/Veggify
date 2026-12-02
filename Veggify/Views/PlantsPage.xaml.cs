@@ -107,15 +107,15 @@ public sealed partial class PlantsPage : Page
             RankList.ItemsSource = _rows;
             RankList.SelectedItem = _rows.FirstOrDefault(r => r.Result.Crop == session.SelectedCrop);
             _syncingSelection = false;
-            CropCount.Text = $"{_rows.Count(r => r.Grade is "A" or "B")} of {_rows.Count} suitable";
+            CropCount.Text = $"{_rows.Count(r => r.Grade is "A" or "B")} dari {_rows.Count} cocok";
         }
 
         var hi = t.Chunks?.Placements.MaxBy(p => p.Chunk.Mean);
         var lo = t.Chunks?.Placements.MinBy(p => p.Chunk.Mean);
-        TerrainInfo.Text = $"Elevation {t.MinElevation:0}–{t.MaxElevation:0} m (mean {t.MeanElevation:0} m), relief {t.ReliefMeters:0} m\n" +
-                           $"Mean slope {t.MeanSlopeDeg:0.0}° · {t.Size - 1}×{t.Size - 1} cells of {t.CellMeters:0} m ({t.SideKm:0.#} km square)\n" +
-                           (hi is null ? "" : $"Highest chunk {hi.Chunk.Key} mean {hi.Chunk.Mean:0} m · lowest {lo!.Chunk.Key} mean {lo.Chunk.Mean:0} m\n") +
-                           $"{session.SiteClimate?.TypeLabel} · {session.SiteClimate?.MeanTempC:0.0}°C · {session.SiteClimate?.AnnualRainMm:N0} mm/yr";
+        TerrainInfo.Text = $"Elevasi {t.MinElevation:0}–{t.MaxElevation:0} m (rata-rata {t.MeanElevation:0} m), relief {t.ReliefMeters:0} m\n" +
+                           $"Kemiringan rata-rata {t.MeanSlopeDeg:0.0}° · {t.Size - 1}×{t.Size - 1} sel berukuran {t.CellMeters:0} m ({t.SideKm:0.#} km persegi)\n" +
+                           (hi is null ? "" : $"Chunk tertinggi {hi.Chunk.Key} rata-rata {hi.Chunk.Mean:0} m · terendah {lo!.Chunk.Key} rata-rata {lo.Chunk.Mean:0} m\n") +
+                           $"{session.SiteClimate?.TypeLabel} · {session.SiteClimate?.MeanTempC:0.0}°C · {session.SiteClimate?.AnnualRainMm:N0} mm/thn";
         ApplyColorizer();
         ShowDetail();
     }
@@ -190,7 +190,7 @@ public sealed partial class PlantsPage : Page
         var st = m.Stats;
         string disk = "";
         if (m.Store is { } store) { var (files, bytes) = store.Usage(); disk = $"\nDisk cache: {files} chunks · {bytes / 1024.0:0} KB"; }
-        ChunkStatsText.Text = $"Memory hits {st.MemoryHits} · disk hits {st.DiskHits} · downloads {st.Downloads} · failed {st.Failures}\nAPI requests this session: {m.ApiRequests}" + disk;
+        ChunkStatsText.Text = $"Cache memori {st.MemoryHits} · cache disk {st.DiskHits} · diunduh {st.Downloads} · gagal {st.Failures}\nPermintaan API sesi ini: {m.ApiRequests}" + disk;
     }
 
     private void ClearCache_Click(object sender, RoutedEventArgs e)
@@ -198,15 +198,15 @@ public sealed partial class PlantsPage : Page
         App.Session.Chunks.Store?.Clear();
         App.Session.Chunks.ClearMemory();
         UpdateChunkStats();
-        StatusText.Text = "Chunk cache cleared. The next analysis downloads everything again.";
+        StatusText.Text = "Cache chunk dibersihkan. Analisis berikutnya akan mengunduh ulang seluruh data.";
     }
 
     private void UpdateEstimate()
     {
         if (!_ready) return;
         var o = CurrentOptions();
-        EstimateText.Text = $"{o.ChunksPerSide}×{o.ChunksPerSide} chunks of {o.ChunkKm:0.##} km = {o.SideKm:0.#} km square · {o.Chunks} chunks · up to {o.EstimatedRequests} API requests (cached chunks are free)" +
-                            (o.EstimatedRequests > 100 ? "\nLarge area: the first load can take a minute." : "");
+        EstimateText.Text = $"{o.ChunksPerSide}×{o.ChunksPerSide} chunk ({o.ChunkKm:0.##} km) = {o.SideKm:0.#} km persegi · {o.Chunks} chunk · maks {o.EstimatedRequests} permintaan API (chunk dari cache gratis)" +
+                            (o.EstimatedRequests > 100 ? "\nArea luas: pemuatan pertama dapat memakan waktu sekitar satu menit." : "");
     }
 
     private void Chunk_OptionsChanged(object sender, SelectionChangedEventArgs e)
@@ -239,14 +239,14 @@ public sealed partial class PlantsPage : Page
         {
             var scores = session.CellScores(crop);
             Viewer.SetColorizer((r, c) => Palette.ScoreColor(scores[r, c]));
-            LegendCaption.Text = $"Suitability for {crop.Name}";
-            LegendMin.Text = "poor"; LegendMax.Text = "excellent";
+            LegendCaption.Text = $"Kesesuaian untuk {crop.Name}";
+            LegendMin.Text = "kurang"; LegendMax.Text = "sangat baik";
             for (int i = 0; i <= 4; i++) gb.GradientStops.Add(new GradientStop { Color = Palette.ScoreColor(i / 4.0), Offset = i / 4.0 });
         }
         else
         {
             Viewer.SetColorizer(null);
-            LegendCaption.Text = "Elevation";
+            LegendCaption.Text = "Elevasi";
             LegendMin.Text = $"{t.MinElevation:0} m"; LegendMax.Text = $"{t.MaxElevation:0} m";
             for (int i = 0; i <= 6; i++) gb.GradientStops.Add(new GradientStop { Color = Palette.FromPx(Ramps.Height(i / 6.0)), Offset = i / 6.0 });
         }
@@ -262,11 +262,11 @@ public sealed partial class PlantsPage : Page
 
         DetailTitle.Text = $"{c.Name} ({c.LocalName}) · grade {res.Grade}";
         DetailText.Text =
-            $"{res.GradeMeaning}. Limiting factor: {res.LimitingFactor.RuleName}.\n\n" +
-            $"Elevation: {c.Elevation.Describe("m")}\n" +
-            $"Temperature: {c.Temperature.Describe("°C")}\n" +
-            $"Rainfall: {c.Rainfall.Describe("mm/yr")}\n" +
-            $"Max slope: {c.MaxSlopeDeg:0}° · {c.DaysToHarvest} days to harvest";
+            $"{res.GradeMeaning}. Faktor pembatas: {res.LimitingFactor.RuleName}.\n\n" +
+            $"Elevasi: {c.Elevation.Describe("m")}\n" +
+            $"Suhu: {c.Temperature.Describe("°C")}\n" +
+            $"Curah hujan: {c.Rainfall.Describe("mm/thn")}\n" +
+            $"Kemiringan maks: {c.MaxSlopeDeg:0}° · {c.DaysToHarvest} hari menuju panen";
 
         var rules = new StackPanel { Spacing = 6 };
         foreach (var o in res.Outcomes)
@@ -284,7 +284,7 @@ public sealed partial class PlantsPage : Page
         chart.Series.Add(new ChartSeries { Name = "Suitability", Kind = SeriesKind.Bars, Values = scores, Format = "P0", ColorOf = i => Palette.ScoreColor(scores[i]) });
         ForecastHost.Child = chart;
         chart.Render();
-        ForecastCaption.Text = $"Best planting month: {Fmt.MonthFull(best.Month)} · predicted {best.YieldTonPerHa:0.0} t/ha (potential {c.PotentialYieldTonPerHa:0.#} t/ha).";
+        ForecastCaption.Text = $"Bulan tanam terbaik: {Fmt.MonthFull(best.Month)} · perkiraan {best.YieldTonPerHa:0.0} t/ha (potensi {c.PotentialYieldTonPerHa:0.#} t/ha).";
     }
 
     // ---------- Analysis ----------
@@ -321,17 +321,17 @@ public sealed partial class PlantsPage : Page
     {
         string q = SearchBox.Text.Trim();
         if (q.Length == 0) return;
-        StatusText.Text = "Searching OpenStreetMap...";
+        StatusText.Text = "Mencari di OpenStreetMap...";
         try
         {
             var res = await App.Session.SearchAsync(q);
-            if (res is null) { StatusText.Text = "No place found."; return; }
+            if (res is null) { StatusText.Text = "Lokasi tidak ditemukan."; return; }
             AppSettings.Current.AddRecent(q);
             _target = res.Point; _label = res.Name;
             PlaceLabel.Text = _label; CoordText.Text = _target.ToString(); UpdateStar();
             await RunAnalysisAsync();
         }
-        catch (Exception ex) { StatusText.Text = "Search failed: " + ex.Message; }
+        catch (Exception ex) { StatusText.Text = "Pencarian gagal: " + ex.Message; }
     }
 
     private async Task GoToAsync(string name, GeoPoint point)
@@ -356,16 +356,16 @@ public sealed partial class PlantsPage : Page
         var cfg = AppSettings.Current;
         if (cfg.Places.Count > 0)
         {
-            Header("Saved places");
+            Header("Lokasi tersimpan");
             foreach (var p in cfg.Places) PlacesFlyout.Items.Add(Place(p.Name, p.Point));
             PlacesFlyout.Items.Add(new MenuFlyoutSeparator());
         }
-        Header("Presets");
+        Header("Lokasi contoh");
         foreach (var p in Presets.All) PlacesFlyout.Items.Add(Place(p.Name, p.Point));
         if (cfg.RecentSearches.Count > 0)
         {
             PlacesFlyout.Items.Add(new MenuFlyoutSeparator());
-            Header("Recent searches");
+            Header("Pencarian terakhir");
             foreach (var q in cfg.RecentSearches.Take(5))
             {
                 var it = new MenuFlyoutItem { Text = q };
@@ -386,7 +386,7 @@ public sealed partial class PlantsPage : Page
     {
         bool saved = AppSettings.Current.IsSaved(_target);
         StarIcon.Foreground = new SolidColorBrush(saved ? UiHelpers.Hex(251, 192, 45) : UiHelpers.Hex(95, 99, 104));
-        ToolTipService.SetToolTip(StarButton, saved ? "Remove from saved places" : "Save this place");
+        ToolTipService.SetToolTip(StarButton, saved ? "Hapus dari lokasi tersimpan" : "Simpan lokasi ini");
     }
 
     // ---------- Tabs and segmented switches ----------
@@ -433,8 +433,8 @@ public sealed partial class PlantsPage : Page
     // ---------- Display controls ----------
     private void UpdateHint() =>
         ToolTipService.SetToolTip(HintButton, Viewer.Mode == ViewMode.Surface3D
-            ? "Drag to orbit · right-drag to pan · scroll to zoom · double-click to reset"
-            : "Drag to pan · scroll to zoom · hover for elevation · double-click to reset");
+            ? "Seret untuk memutar · klik kanan untuk geser · gulir untuk zoom · klik ganda untuk reset"
+            : "Seret untuk geser · gulir untuk zoom · arahkan kursor untuk elevasi · klik ganda untuk reset");
 
     private void Exag_Changed(object sender, Microsoft.UI.Xaml.Controls.Primitives.RangeBaseValueChangedEventArgs e)
     {
@@ -460,16 +460,16 @@ public sealed partial class PlantsPage : Page
     {
         if (Viewer.Stats is not { } st || Viewer.Terrain is null) { ContourInfo.Text = ""; return; }
         ContourInfo.Text = ContourCheck.IsChecked == true
-            ? $"Contours every {st.ContourInterval:0} m · index every {st.ContourInterval * 5:0} m · {st.ContourPolylines} lines"
-            : "Contours off";
+            ? $"Kontur tiap {st.ContourInterval:0} m · indeks tiap {st.ContourInterval * 5:0} m · {st.ContourPolylines} garis"
+            : "Kontur nonaktif";
     }
 
     private void Viewer_Hover(object? sender, PickInfo? p)
     {
         if (p is null) { HoverCard.Visibility = Visibility.Collapsed; return; }
         HoverCard.Visibility = Visibility.Visible;
-        string aspect = double.IsNaN(p.AspectDeg) ? "flat" : "faces " + Compass.Name(p.AspectDeg);
-        HoverText.Text = $"{p.ElevationM:0} m · slope {p.SlopeDeg:0.0}° · {aspect}" + (p.Chunk is { } k ? $"\nchunk {k}" : "");
+        string aspect = double.IsNaN(p.AspectDeg) ? "datar" : "menghadap " + Compass.Name(p.AspectDeg);
+        HoverText.Text = $"{p.ElevationM:0} m · lereng {p.SlopeDeg:0.0}° · {aspect}" + (p.Chunk is { } k ? $"\nchunk {k}" : "");
     }
 
     private void Rank_SelectionChanged(object sender, SelectionChangedEventArgs e)

@@ -21,8 +21,8 @@
                     <ctl:LucideIcon IconName="sprout" Size="26" Foreground="#202124" HorizontalAlignment="Center" VerticalAlignment="Center" />
                 </Border>
                 <StackPanel VerticalAlignment="Center">
-                    <TextBlock Text="Plants" FontSize="30" FontWeight="Medium" />
-                    <TextBlock Text="Explore the terrain and see which crops fit best." FontSize="14" Foreground="#5F6368" />
+                    <TextBlock Text="Tanaman" FontSize="30" FontWeight="Medium" />
+                    <TextBlock Text="Jelajahi medan lahan dan lihat tanaman yang paling cocok." FontSize="14" Foreground="#5F6368" />
                 </StackPanel>
             </StackPanel>
 
@@ -34,17 +34,17 @@
                         <TextBlock x:Name="CoordText" FontSize="13" Foreground="#5F6368" VerticalAlignment="Center" />
                     </StackPanel>
                 </Border>
-                <Button x:Name="StarButton" Width="44" Height="44" Padding="0" CornerRadius="22" Click="Star_Click" ToolTipService.ToolTip="Save this place">
+                <Button x:Name="StarButton" Width="44" Height="44" Padding="0" CornerRadius="22" Click="Star_Click" ToolTipService.ToolTip="Simpan lokasi ini">
                     <ctl:LucideIcon x:Name="StarIcon" IconName="star" Size="20" Foreground="#5F6368" />
                 </Button>
                 <Button x:Name="PlacesButton" Height="44" Padding="18,0" CornerRadius="22">
-                    <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="map-pin-plus" Size="18" VerticalAlignment="Center" /><TextBlock Text="Places" VerticalAlignment="Center" /></StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="map-pin-plus" Size="18" VerticalAlignment="Center" /><TextBlock Text="Lokasi" VerticalAlignment="Center" /></StackPanel>
                     <Button.Flyout>
                         <MenuFlyout x:Name="PlacesFlyout" Opening="Places_Opening" Placement="BottomEdgeAlignedRight" />
                     </Button.Flyout>
                 </Button>
                 <Button x:Name="HeaderAnalyze" Style="{StaticResource AccentButtonStyle}" Height="44" Padding="20,0" CornerRadius="22" Click="Analyze_Click">
-                    <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="scan-search" Size="18" VerticalAlignment="Center" /><TextBlock Text="Analyze" VerticalAlignment="Center" /></StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="scan-search" Size="18" VerticalAlignment="Center" /><TextBlock Text="Analisis" VerticalAlignment="Center" /></StackPanel>
                 </Button>
             </StackPanel>
         </Grid>
@@ -70,17 +70,17 @@
                                     <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="rotate-3d" Size="18" VerticalAlignment="Center" /><TextBlock Text="3D" FontSize="14" VerticalAlignment="Center" /></StackPanel>
                                 </Button>
                                 <Button x:Name="SegMap" Tag="map" Click="Seg_Click" Style="{StaticResource SegButton}">
-                                    <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="layers" Size="18" VerticalAlignment="Center" /><TextBlock Text="Map" FontSize="14" VerticalAlignment="Center" /></StackPanel>
+                                    <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="layers" Size="18" VerticalAlignment="Center" /><TextBlock Text="Peta" FontSize="14" VerticalAlignment="Center" /></StackPanel>
                                 </Button>
                             </StackPanel>
                         </Border>
                         <Border Background="#F2FFFFFF" BorderBrush="#1F000000" BorderThickness="1" CornerRadius="22" Padding="4">
                             <StackPanel Orientation="Horizontal" Spacing="2">
                                 <Button x:Name="SegElev" Tag="elev" Click="Seg_Click" Style="{StaticResource SegButton}">
-                                    <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="mountain" Size="18" VerticalAlignment="Center" /><TextBlock Text="Elevation" FontSize="14" VerticalAlignment="Center" /></StackPanel>
+                                    <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="mountain" Size="18" VerticalAlignment="Center" /><TextBlock Text="Elevasi" FontSize="14" VerticalAlignment="Center" /></StackPanel>
                                 </Button>
                                 <Button x:Name="SegSuit" Tag="suit" Click="Seg_Click" Style="{StaticResource SegButton}">
-                                    <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="sprout" Size="18" VerticalAlignment="Center" /><TextBlock Text="Suitability" FontSize="14" VerticalAlignment="Center" /></StackPanel>
+                                    <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="sprout" Size="18" VerticalAlignment="Center" /><TextBlock Text="Kesesuaian" FontSize="14" VerticalAlignment="Center" /></StackPanel>
                                 </Button>
                             </StackPanel>
                         </Border>
@@ -125,13 +125,13 @@
                                 <ColumnDefinition Width="*" /><ColumnDefinition Width="*" /><ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
                             <Button x:Name="TabCrops" Tag="crops" Click="Tab_Click" Style="{StaticResource SegButton}" Height="42">
-                                <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="award" Size="18" VerticalAlignment="Center" /><TextBlock Text="Crops" FontSize="14" VerticalAlignment="Center" /></StackPanel>
+                                <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="award" Size="18" VerticalAlignment="Center" /><TextBlock Text="Tanaman" FontSize="14" VerticalAlignment="Center" /></StackPanel>
                             </Button>
                             <Button x:Name="TabArea" Grid.Column="1" Tag="area" Click="Tab_Click" Style="{StaticResource SegButton}" Height="42">
                                 <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="chart-spline" Size="18" VerticalAlignment="Center" /><TextBlock Text="Area" FontSize="14" VerticalAlignment="Center" /></StackPanel>
                             </Button>
                             <Button x:Name="TabTerrain" Grid.Column="2" Tag="terrain" Click="Tab_Click" Style="{StaticResource SegButton}" Height="42">
-                                <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="sliders-horizontal" Size="18" VerticalAlignment="Center" /><TextBlock Text="Terrain" FontSize="14" VerticalAlignment="Center" /></StackPanel>
+                                <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="sliders-horizontal" Size="18" VerticalAlignment="Center" /><TextBlock Text="Medan" FontSize="14" VerticalAlignment="Center" /></StackPanel>
                             </Button>
                         </Grid>
                     </Border>
@@ -141,7 +141,7 @@
                         <ScrollViewer x:Name="CropsPanel" VerticalScrollBarVisibility="Auto">
                             <StackPanel Spacing="16" Padding="0,0,10,8">
                                 <Grid>
-                                    <TextBlock Text="Ranked by suitability for this area" FontSize="14" Foreground="#5F6368" VerticalAlignment="Center" />
+                                    <TextBlock Text="Peringkat kesesuaian tanaman untuk area ini" FontSize="14" Foreground="#5F6368" VerticalAlignment="Center" />
                                     <TextBlock x:Name="CropCount" HorizontalAlignment="Right" FontSize="14" Foreground="#5F6368" />
                                 </Grid>
                                 <ListView x:Name="RankList" SelectionChanged="Rank_SelectionChanged" ScrollViewer.VerticalScrollMode="Disabled" ScrollViewer.VerticalScrollBarVisibility="Hidden" SelectionMode="Single">
@@ -185,69 +185,69 @@
                         <!-- ===== Area ===== -->
                         <ScrollViewer x:Name="AreaPanel" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
                             <StackPanel Spacing="12" Padding="0,0,10,8">
-                                <TextBlock Text="Suitability of the analysed area" FontSize="16" FontWeight="SemiBold" />
+                                <TextBlock Text="Kesesuaian area yang dianalisis" FontSize="16" FontWeight="SemiBold" />
                                 <Border x:Name="CoverageHost" />
                                 <TextBlock x:Name="CoverageCaption" Style="{StaticResource Caption2}" FontSize="13" />
 
-                                <TextBlock Text="Planting forecast by start month" FontSize="16" FontWeight="SemiBold" Margin="0,12,0,0" />
+                                <TextBlock Text="Prakiraan tanam per bulan mulai" FontSize="16" FontWeight="SemiBold" Margin="0,12,0,0" />
                                 <Border x:Name="ForecastHost" />
                                 <TextBlock x:Name="ForecastCaption" Style="{StaticResource Caption2}" FontSize="13" />
 
-                                <TextBlock Text="Terrain and climate" FontSize="16" FontWeight="SemiBold" Margin="0,12,0,0" />
+                                <TextBlock Text="Medan dan iklim" FontSize="16" FontWeight="SemiBold" Margin="0,12,0,0" />
                                 <Border Background="#F7F7F7" BorderBrush="#E3E3E3" BorderThickness="1" CornerRadius="18" Padding="18">
                                     <TextBlock x:Name="TerrainInfo" FontSize="14" TextWrapping="Wrap" LineHeight="22" />
                                 </Border>
                             </StackPanel>
                         </ScrollViewer>
 
-                        <!-- ===== Terrain (download + display options) ===== -->
+                        <!-- ===== Medan ===== -->
                         <ScrollViewer x:Name="TerrainPanel" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
                             <StackPanel Spacing="12" Padding="0,0,10,8">
-                                <TextBlock Text="Find a place" FontSize="16" FontWeight="SemiBold" />
-                                <TextBox x:Name="SearchBox" PlaceholderText="Search a place (OpenStreetMap)" KeyDown="SearchBox_KeyDown" Height="44" />
+                                <TextBlock Text="Cari lokasi" FontSize="16" FontWeight="SemiBold" />
+                                <TextBox x:Name="SearchBox" PlaceholderText="Cari lokasi (OpenStreetMap)" KeyDown="SearchBox_KeyDown" Height="44" />
                                 <Button x:Name="SearchButton" HorizontalAlignment="Stretch" Height="44" Click="Search_Click">
-                                    <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="search" Size="18" VerticalAlignment="Center" /><TextBlock Text="Search and analyze" VerticalAlignment="Center" /></StackPanel>
+                                    <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="search" Size="18" VerticalAlignment="Center" /><TextBlock Text="Cari dan analisis" VerticalAlignment="Center" /></StackPanel>
                                 </Button>
 
-                                <TextBlock Text="Area to download" FontSize="16" FontWeight="SemiBold" Margin="0,12,0,0" />
-                                <ComboBox x:Name="ResBox" Header="Resolution" HorizontalAlignment="Stretch" SelectionChanged="Chunk_OptionsChanged">
-                                    <x:String>Fine · 100 m cells</x:String>
-                                    <x:String>Standard · 200 m cells</x:String>
-                                    <x:String>Coarse · 400 m cells</x:String>
+                                <TextBlock Text="Area yang diunduh" FontSize="16" FontWeight="SemiBold" Margin="0,12,0,0" />
+                                <ComboBox x:Name="ResBox" Header="Resolusi" HorizontalAlignment="Stretch" SelectionChanged="Chunk_OptionsChanged">
+                                    <x:String>Halus · 100 m per sel</x:String>
+                                    <x:String>Standar · 200 m per sel</x:String>
+                                    <x:String>Kasar · 400 m per sel</x:String>
                                 </ComboBox>
-                                <Slider x:Name="ChunkSlider" Header="Chunks per side" Minimum="1" Maximum="9" StepFrequency="1" TickFrequency="1" Value="3" ValueChanged="Chunk_SliderChanged" />
+                                <Slider x:Name="ChunkSlider" Header="Chunk per sisi" Minimum="1" Maximum="9" StepFrequency="1" TickFrequency="1" Value="3" ValueChanged="Chunk_SliderChanged" />
                                 <TextBlock x:Name="EstimateText" FontSize="13" Foreground="#5F6368" TextWrapping="Wrap" />
                                 <Button x:Name="AnalyzeButton" Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Stretch" Height="48" CornerRadius="24" Click="Analyze_Click">
-                                    <StackPanel Orientation="Horizontal" Spacing="10"><ctl:LucideIcon IconName="scan-search" Size="18" VerticalAlignment="Center" /><TextBlock Text="Analyze terrain" VerticalAlignment="Center" /></StackPanel>
+                                    <StackPanel Orientation="Horizontal" Spacing="10"><ctl:LucideIcon IconName="scan-search" Size="18" VerticalAlignment="Center" /><TextBlock Text="Analisis medan" VerticalAlignment="Center" /></StackPanel>
                                 </Button>
                                 <TextBlock x:Name="StatusText" FontSize="13" Foreground="#5F6368" TextWrapping="Wrap" />
 
                                 <Border Background="#F7F7F7" BorderBrush="#E3E3E3" BorderThickness="1" CornerRadius="20" Padding="16">
                                     <StackPanel Spacing="10">
-                                        <TextBlock Text="Chunk map (north up)" FontSize="14" FontWeight="SemiBold" />
+                                        <TextBlock Text="Peta chunk (utara di atas)" FontSize="14" FontWeight="SemiBold" />
                                         <Grid x:Name="ChunkGrid" Width="240" Height="240" HorizontalAlignment="Center" />
                                         <StackPanel Orientation="Horizontal" Spacing="14" HorizontalAlignment="Center">
-                                            <StackPanel Orientation="Horizontal" Spacing="6"><Border Width="12" Height="12" CornerRadius="4" Background="#80CBC4" /><TextBlock Text="cached" FontSize="12" /></StackPanel>
-                                            <StackPanel Orientation="Horizontal" Spacing="6"><Border Width="12" Height="12" CornerRadius="4" Background="#81C784" /><TextBlock Text="downloaded" FontSize="12" /></StackPanel>
-                                            <StackPanel Orientation="Horizontal" Spacing="6"><Border Width="12" Height="12" CornerRadius="4" Background="#EF9A9A" /><TextBlock Text="failed" FontSize="12" /></StackPanel>
+                                            <StackPanel Orientation="Horizontal" Spacing="6"><Border Width="12" Height="12" CornerRadius="4" Background="#80CBC4" /><TextBlock Text="cache" FontSize="12" /></StackPanel>
+                                            <StackPanel Orientation="Horizontal" Spacing="6"><Border Width="12" Height="12" CornerRadius="4" Background="#81C784" /><TextBlock Text="diunduh" FontSize="12" /></StackPanel>
+                                            <StackPanel Orientation="Horizontal" Spacing="6"><Border Width="12" Height="12" CornerRadius="4" Background="#EF9A9A" /><TextBlock Text="gagal" FontSize="12" /></StackPanel>
                                         </StackPanel>
                                         <TextBlock x:Name="ChunkStatsText" FontSize="13" Foreground="#5F6368" TextWrapping="Wrap" />
                                         <Button x:Name="ClearCacheButton" HorizontalAlignment="Stretch" Click="ClearCache_Click">
-                                            <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="trash-2" Size="16" VerticalAlignment="Center" /><TextBlock Text="Clear chunk cache" VerticalAlignment="Center" /></StackPanel>
+                                            <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="trash-2" Size="16" VerticalAlignment="Center" /><TextBlock Text="Bersihkan cache chunk" VerticalAlignment="Center" /></StackPanel>
                                         </Button>
                                     </StackPanel>
                                 </Border>
 
-                                <TextBlock Text="Display" FontSize="16" FontWeight="SemiBold" Margin="0,12,0,0" />
-                                <Slider x:Name="ExagSlider" Header="Height exaggeration" Minimum="1" Maximum="10" Value="3" ValueChanged="Exag_Changed" />
-                                <CheckBox x:Name="ContourCheck" Content="Contour lines" Checked="Display_Changed" Unchecked="Display_Changed" />
-                                <ComboBox x:Name="IntervalBox" Header="Contour interval" HorizontalAlignment="Stretch" SelectionChanged="Display_SelectionChanged">
-                                    <x:String>Automatic</x:String><x:String>10 m</x:String><x:String>25 m</x:String><x:String>50 m</x:String><x:String>100 m</x:String><x:String>250 m</x:String><x:String>500 m</x:String>
+                                <TextBlock Text="Tampilan" FontSize="16" FontWeight="SemiBold" Margin="0,12,0,0" />
+                                <Slider x:Name="ExagSlider" Header="Skala ketinggian" Minimum="1" Maximum="10" Value="3" ValueChanged="Exag_Changed" />
+                                <CheckBox x:Name="ContourCheck" Content="Garis kontur" Checked="Display_Changed" Unchecked="Display_Changed" />
+                                <ComboBox x:Name="IntervalBox" Header="Interval kontur" HorizontalAlignment="Stretch" SelectionChanged="Display_SelectionChanged">
+                                    <x:String>Otomatis</x:String><x:String>10 m</x:String><x:String>25 m</x:String><x:String>50 m</x:String><x:String>100 m</x:String><x:String>250 m</x:String><x:String>500 m</x:String>
                                 </ComboBox>
-                                <CheckBox x:Name="LabelCheck" Content="Elevation labels" Checked="Display_Changed" Unchecked="Display_Changed" />
-                                <CheckBox x:Name="BorderCheck" Content="Chunk borders" Checked="Display_Changed" Unchecked="Display_Changed" />
+                                <CheckBox x:Name="LabelCheck" Content="Label elevasi" Checked="Display_Changed" Unchecked="Display_Changed" />
+                                <CheckBox x:Name="BorderCheck" Content="Batas chunk" Checked="Display_Changed" Unchecked="Display_Changed" />
                                 <Button HorizontalAlignment="Stretch" Click="ResetView_Click">
-                                    <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="rotate-cw" Size="16" VerticalAlignment="Center" /><TextBlock Text="Reset view" VerticalAlignment="Center" /></StackPanel>
+                                    <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="rotate-cw" Size="16" VerticalAlignment="Center" /><TextBlock Text="Reset tampilan" VerticalAlignment="Center" /></StackPanel>
                                 </Button>
                             </StackPanel>
                         </ScrollViewer>

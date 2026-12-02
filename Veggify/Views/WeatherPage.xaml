@@ -11,20 +11,20 @@
                         <ctl:LucideIcon IconName="cloud-sun" Size="26" Foreground="#202124" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
                     <StackPanel VerticalAlignment="Center">
-                        <TextBlock x:Name="TitleText" FontSize="32" FontWeight="Medium" Text="Weather" />
+                        <TextBlock x:Name="TitleText" FontSize="32" FontWeight="Medium" Text="Cuaca" />
                         <TextBlock x:Name="SubText" FontSize="14" Foreground="#5F6368" TextWrapping="Wrap" />
                     </StackPanel>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Right" VerticalAlignment="Center">
                     <ProgressRing x:Name="Busy" Width="22" Height="22" IsActive="False" />
                     <Button x:Name="RefreshButton" Click="Refresh_Click" Height="44" Padding="20,0" CornerRadius="22">
-                        <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="refresh-cw" Size="18" VerticalAlignment="Center" /><TextBlock Text="Refresh" VerticalAlignment="Center" /></StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="refresh-cw" Size="18" VerticalAlignment="Center" /><TextBlock Text="Perbarui" VerticalAlignment="Center" /></StackPanel>
                     </Button>
                 </StackPanel>
             </Grid>
 
             <TextBlock x:Name="EmptyText" Visibility="Collapsed" Foreground="#5F6368" TextWrapping="Wrap"
-                       Text="No weather data yet. Run an analysis on the Plants page or press Refresh." />
+                       Text="Belum ada data cuaca. Jalankan analisis di halaman Tanaman atau tekan Perbarui." />
 
             <StackPanel x:Name="Body" Spacing="20">
                 <Grid ColumnSpacing="20">
@@ -35,7 +35,7 @@
                     <Border x:Name="HeroHost" Style="{StaticResource Card}" />
                     <Border x:Name="TilesCard" Grid.Column="1" Style="{StaticResource Card}">
                         <StackPanel Spacing="10">
-                            <ctl:CardHeader Icon="gauge" Title="Right now" Accent="#EF6C00" VerticalAlignment="Center" />
+                            <ctl:CardHeader Icon="gauge" Title="Saat Ini" Accent="#EF6C00" VerticalAlignment="Center" />
                             <VariableSizedWrapGrid x:Name="TilesHost" Orientation="Horizontal" ItemWidth="178" ItemHeight="94" />
                         </StackPanel>
                     </Border>
@@ -44,8 +44,8 @@
                 <Border Style="{StaticResource Card}">
                     <StackPanel Spacing="10">
                         <Grid>
-                            <ctl:CardHeader Icon="chart-spline" Title="Next 48 hours" Accent="#268BD2" VerticalAlignment="Center" />
-                            <ComboBox x:Name="MetricBox" HorizontalAlignment="Right" Width="230" SelectionChanged="Metric_Changed" />
+                            <ctl:CardHeader Icon="chart-spline" Title="48 Jam Ke Depan" Accent="#268BD2" VerticalAlignment="Center" />
+                            <ComboBox x:Name="MetricBox" HorizontalAlignment="Right" Width="250" SelectionChanged="Metric_Changed" />
                         </Grid>
                         <Border x:Name="HourlyHost" />
                         <TextBlock x:Name="HourlyCaption" Style="{StaticResource Caption2}" />
@@ -54,7 +54,7 @@
 
                 <Border Style="{StaticResource Card}">
                     <StackPanel Spacing="10">
-                        <ctl:CardHeader Icon="calendar-days" Title="7-day forecast" Accent="#268BD2" VerticalAlignment="Center" />
+                        <ctl:CardHeader Icon="calendar-days" Title="Prakiraan 7 Hari" Accent="#268BD2" VerticalAlignment="Center" />
                         <Border x:Name="DailyHost" />
                     </StackPanel>
                 </Border>
@@ -67,19 +67,19 @@
                     </Grid.ColumnDefinitions>
                     <Border Style="{StaticResource Card}">
                         <StackPanel Spacing="10">
-                            <ctl:CardHeader Icon="sprout" Title="Soil" Accent="#8B6B4A" VerticalAlignment="Center" />
+                            <ctl:CardHeader Icon="sprout" Title="Tanah" Accent="#8B6B4A" VerticalAlignment="Center" />
                             <Border x:Name="SoilHost" />
                         </StackPanel>
                     </Border>
                     <Border Grid.Column="1" Style="{StaticResource Card}">
                         <StackPanel Spacing="10">
-                            <ctl:CardHeader Icon="droplets" Title="Water and energy" Accent="#268BD2" VerticalAlignment="Center" />
+                            <ctl:CardHeader Icon="droplets" Title="Air &amp; Energi" Accent="#268BD2" VerticalAlignment="Center" />
                             <Border x:Name="EnergyHost" />
                         </StackPanel>
                     </Border>
                     <Border Grid.Column="2" Style="{StaticResource Card}">
                         <StackPanel Spacing="10">
-                            <ctl:CardHeader Icon="tractor" Title="Farm advisory" Accent="#C62828" VerticalAlignment="Center" />
+                            <ctl:CardHeader Icon="tractor" Title="Saran Lapangan" Accent="#C62828" VerticalAlignment="Center" />
                             <Border x:Name="AdvisoryHost" />
                         </StackPanel>
                     </Border>
@@ -87,7 +87,7 @@
 
                 <Border x:Name="ClimateCard" Style="{StaticResource Card}">
                     <StackPanel Spacing="10">
-                        <TextBlock Text="Climate normals at site elevation (3-year archive)" Style="{StaticResource CardTitle}" />
+                        <TextBlock Text="Normal iklim pada elevasi lokasi (arsip 3 tahun)" Style="{StaticResource CardTitle}" />
                         <Grid x:Name="ClimateHost" ColumnSpacing="20" />
                     </StackPanel>
                 </Border>

@@ -11,163 +11,166 @@
                         <ctl:LucideIcon IconName="settings" Size="26" Foreground="#202124" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
                     <StackPanel VerticalAlignment="Center">
-                        <TextBlock Text="Settings" FontSize="32" FontWeight="Medium" />
-                        <TextBlock Text="Defaults, data sources and storage. Changes are saved automatically." FontSize="14" Foreground="#5F6368" />
+                        <TextBlock Text="Pengaturan" FontSize="32" FontWeight="Medium" />
+                        <TextBlock Text="Pengaturan awal, sumber data, dan penyimpanan lokal. Perubahan disimpan otomatis." FontSize="14" Foreground="#5F6368" />
                     </StackPanel>
                 </StackPanel>
                 <Button HorizontalAlignment="Right" VerticalAlignment="Center" Height="44" Padding="20,0" CornerRadius="22" Click="Reset_Click">
-                    <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="rotate-ccw" Size="18" VerticalAlignment="Center" /><TextBlock Text="Reset to defaults" VerticalAlignment="Center" /></StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="rotate-ccw" Size="18" VerticalAlignment="Center" /><TextBlock Text="Kembalikan default" VerticalAlignment="Center" /></StackPanel>
                 </Button>
             </Grid>
 
-            <!-- General -->
+            <!-- Umum -->
             <Border Style="{StaticResource Card}">
                 <StackPanel>
-                    <ctl:CardHeader Icon="layout-panel-left" Title="General" />
-                    <ctl:SettingRow Title="Open on" Description="The page shown when Veggify starts.">
+                    <ctl:CardHeader Icon="layout-panel-left" Title="Umum" />
+                    <ctl:SettingRow Title="Halaman awal" Description="Halaman yang langsung dibuka saat Veggify dijalankan.">
                         <ComboBox x:Name="StartBox" Width="220" SelectionChanged="StartBox_Changed">
-                            <x:String>Home</x:String><x:String>Plants</x:String><x:String>Weather</x:String><x:String>Inventory</x:String><x:String>Reports</x:String>
+                            <x:String>Beranda</x:String><x:String>Tanaman</x:String><x:String>Cuaca</x:String><x:String>Inventaris</x:String><x:String>Riwayat Analisis</x:String><x:String>Laporan</x:String>
                         </ComboBox>
                     </ctl:SettingRow>
-                    <ctl:SettingRow Title="Reopen the last analysed place" Description="Start where you left off. When off, the default place below is used.">
+                    <ctl:SettingRow Title="Buka kembali lokasi terakhir" Description="Mulai dari lokasi terakhir yang dianalisis. Jika nonaktif, gunakan lokasi default.">
                         <ToggleSwitch x:Name="RememberSwitch" OnContent="" OffContent="" Toggled="Remember_Toggled" />
                     </ctl:SettingRow>
-                    <ctl:SettingRow Title="Default place" Description="">
+                    <ctl:SettingRow Title="Lokasi default" Description="">
                         <StackPanel Orientation="Horizontal" Spacing="10">
                             <TextBlock x:Name="DefaultPlaceText" VerticalAlignment="Center" Foreground="#5F6368" MaxWidth="260" TextTrimming="CharacterEllipsis" />
-                            <Button Content="Use current place" Click="UseCurrent_Click" CornerRadius="18" />
-                            <Button Content="Clear" Click="ClearDefault_Click" CornerRadius="18" />
+                            <Button Content="Gunakan lokasi saat ini" Click="UseCurrent_Click" CornerRadius="18" />
+                            <Button Content="Hapus" Click="ClearDefault_Click" CornerRadius="18" />
                         </StackPanel>
                     </ctl:SettingRow>
                 </StackPanel>
             </Border>
 
-            <!-- Terrain -->
+            <!-- Medan dan peta -->
             <Border Style="{StaticResource Card}">
                 <StackPanel>
-                    <ctl:CardHeader Icon="mountain" Title="Terrain and map" />
-                    <ctl:SettingRow Title="Resolution" Description="Finer cells show more detail but need more downloads.">
+                    <ctl:CardHeader Icon="mountain" Title="Medan dan Peta" />
+                    <ctl:SettingRow Title="Resolusi grid" Description="Sel lebih kecil memberi detail lebih tinggi namun membutuhkan lebih banyak unduhan.">
                         <ComboBox x:Name="ResBox" Width="220" SelectionChanged="Res_Changed">
-                            <x:String>Fine · 100 m cells</x:String><x:String>Standard · 200 m cells</x:String><x:String>Coarse · 400 m cells</x:String>
+                            <x:String>Halus · 100 m per sel</x:String><x:String>Standar · 200 m per sel</x:String><x:String>Kasar · 400 m per sel</x:String>
                         </ComboBox>
                     </ctl:SettingRow>
-                    <ctl:SettingRow Title="Area size" Description="Chunks per side. The analysed square grows with this number.">
+                    <ctl:SettingRow Title="Ukuran area" Description="Jumlah chunk per sisi. Luas area analisis bertambah sesuai nilai ini.">
                         <StackPanel Orientation="Horizontal" Spacing="12">
                             <Slider x:Name="ChunkSlider" Width="200" Minimum="1" Maximum="9" StepFrequency="1" ValueChanged="Chunks_Changed" />
-                            <TextBlock x:Name="ChunkValue" Width="150" VerticalAlignment="Center" Foreground="#5F6368" />
+                            <TextBlock x:Name="ChunkValue" Width="170" VerticalAlignment="Center" Foreground="#5F6368" />
                         </StackPanel>
                     </ctl:SettingRow>
-                    <ctl:SettingRow Title="Start in 3D" Description="Off opens the flat topographic map instead.">
+                    <ctl:SettingRow Title="Mulai dalam tampilan 3D" Description="Jika nonaktif, peta topografi 2D yang dibuka pertama.">
                         <ToggleSwitch x:Name="Start3DSwitch" OnContent="" OffContent="" Toggled="Start3D_Toggled" />
                     </ctl:SettingRow>
-                    <ctl:SettingRow Title="Colour by crop suitability" Description="Paint the terrain with the selected crop's suitability instead of elevation.">
+                    <ctl:SettingRow Title="Warnai berdasarkan kesesuaian tanaman" Description="Mewarnai medan sesuai skor kesesuaian tanaman terpilih.">
                         <ToggleSwitch x:Name="SuitSwitch" OnContent="" OffContent="" Toggled="Suit_Toggled" />
                     </ctl:SettingRow>
-                    <ctl:SettingRow Title="Automatic height exaggeration" Description="Picks a vertical scale that makes flat areas readable.">
+                    <ctl:SettingRow Title="Skala ketinggian otomatis" Description="Memilih skala vertikal agar area datar tetap terbaca jelas.">
                         <ToggleSwitch x:Name="AutoExagSwitch" OnContent="" OffContent="" Toggled="AutoExag_Toggled" />
                     </ctl:SettingRow>
-                    <ctl:SettingRow Title="Height exaggeration" Description="Used when automatic is off.">
+                    <ctl:SettingRow Title="Skala ketinggian manual" Description="Digunakan saat mode otomatis nonaktif.">
                         <StackPanel Orientation="Horizontal" Spacing="12">
                             <Slider x:Name="ExagSlider" Width="200" Minimum="1" Maximum="10" StepFrequency="0.5" ValueChanged="Exag_Changed" />
                             <TextBlock x:Name="ExagValue" Width="40" VerticalAlignment="Center" Foreground="#5F6368" />
                         </StackPanel>
                     </ctl:SettingRow>
-                    <ctl:SettingRow Title="Contour lines" Description="">
+                    <ctl:SettingRow Title="Garis kontur" Description="">
                         <ToggleSwitch x:Name="ContourSwitch" OnContent="" OffContent="" Toggled="Contour_Toggled" />
                     </ctl:SettingRow>
-                    <ctl:SettingRow Title="Contour interval" Description="">
+                    <ctl:SettingRow Title="Interval kontur" Description="">
                         <ComboBox x:Name="IntervalBox" Width="220" SelectionChanged="Interval_Changed">
-                            <x:String>Automatic</x:String><x:String>10 m</x:String><x:String>25 m</x:String><x:String>50 m</x:String><x:String>100 m</x:String><x:String>250 m</x:String><x:String>500 m</x:String>
+                            <x:String>Otomatis</x:String><x:String>10 m</x:String><x:String>25 m</x:String><x:String>50 m</x:String><x:String>100 m</x:String><x:String>250 m</x:String><x:String>500 m</x:String>
                         </ComboBox>
                     </ctl:SettingRow>
-                    <ctl:SettingRow Title="Elevation labels" Description="">
+                    <ctl:SettingRow Title="Label elevasi" Description="">
                         <ToggleSwitch x:Name="LabelSwitch" OnContent="" OffContent="" Toggled="Label_Toggled" />
                     </ctl:SettingRow>
-                    <ctl:SettingRow Title="Chunk borders" Description="Outline each downloaded tile on the terrain.">
+                    <ctl:SettingRow Title="Batas chunk" Description="Tampilkan garis tepi setiap tile medan yang diunduh.">
                         <ToggleSwitch x:Name="BorderSwitch" OnContent="" OffContent="" Toggled="Border_Toggled" />
                     </ctl:SettingRow>
                 </StackPanel>
             </Border>
 
-            <!-- Data sources -->
+            <!-- Sumber data -->
             <Border Style="{StaticResource Card}">
                 <StackPanel>
-                    <ctl:CardHeader Icon="globe" Title="Data sources" />
-                    <ctl:SettingRow Title="Preferred elevation service" Description="Tried first; the others are used automatically if it fails or rate-limits.">
+                    <ctl:CardHeader Icon="globe" Title="Sumber Data" />
+                    <ctl:SettingRow Title="Layanan elevasi utama" Description="Dicoba lebih dulu; layanan lain dipakai otomatis jika gagal atau terkena batas permintaan.">
                         <ComboBox x:Name="SourceBox" Width="220" SelectionChanged="Source_Changed">
-                            <x:String>Automatic</x:String><x:String>Open-Meteo</x:String><x:String>OpenTopoData</x:String><x:String>Open-Elevation</x:String>
+                            <x:String>Otomatis</x:String><x:String>Open-Meteo</x:String><x:String>OpenTopoData</x:String><x:String>Open-Elevation</x:String>
                         </ComboBox>
                     </ctl:SettingRow>
-                    <ctl:SettingRow Title="Test connections" Description="Checks every service Veggify uses and shows how fast each answers.">
+                    <ctl:SettingRow Title="Uji koneksi layanan" Description="Memeriksa setiap layanan API yang digunakan Veggify beserta waktu responsnya.">
                         <Button x:Name="TestButton" Click="Test_Click" CornerRadius="18" Padding="18,8">
-                            <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="wifi" Size="16" VerticalAlignment="Center" /><TextBlock Text="Run test" VerticalAlignment="Center" /></StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="wifi" Size="16" VerticalAlignment="Center" /><TextBlock Text="Jalankan uji" VerticalAlignment="Center" /></StackPanel>
                         </Button>
                     </ctl:SettingRow>
                     <StackPanel x:Name="TestResults" Spacing="2" Margin="0,8,0,0" />
                 </StackPanel>
             </Border>
 
-            <!-- Places -->
+            <!-- Lokasi tersimpan -->
             <Border Style="{StaticResource Card}">
                 <StackPanel>
-                    <ctl:CardHeader Icon="star" Title="Saved places" />
+                    <ctl:CardHeader Icon="star" Title="Lokasi Tersimpan" />
                     <StackPanel x:Name="PlacesHost" Margin="0,10,0,0" />
-                    <TextBlock x:Name="NoPlacesText" Text="No saved places yet. Use the star in the Plants page to save the current place." Foreground="#5F6368" TextWrapping="Wrap" Margin="0,8,0,0" />
+                    <TextBlock x:Name="NoPlacesText" Text="Belum ada lokasi tersimpan. Tekan ikon bintang di halaman Tanaman untuk menyimpan lokasi saat ini." Foreground="#5F6368" TextWrapping="Wrap" Margin="0,8,0,0" />
                     <Button Margin="0,14,0,0" Click="AddCurrent_Click" CornerRadius="18" Padding="18,8">
-                        <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="map-pin-plus" Size="16" VerticalAlignment="Center" /><TextBlock Text="Save current place" VerticalAlignment="Center" /></StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="map-pin-plus" Size="16" VerticalAlignment="Center" /><TextBlock Text="Simpan lokasi saat ini" VerticalAlignment="Center" /></StackPanel>
                     </Button>
                 </StackPanel>
             </Border>
 
-            <!-- Storage -->
+            <!-- Penyimpanan -->
             <Border Style="{StaticResource Card}">
                 <StackPanel>
-                    <ctl:CardHeader Icon="database" Title="Storage" />
-                    <ctl:SettingRow Title="Terrain cache" Description="Downloaded elevation chunks are kept on disk so repeat visits are instant and free.">
+                    <ctl:CardHeader Icon="database" Title="Penyimpanan &amp; Database" />
+                    <ctl:SettingRow Title="Database SQLite lokal" Description="Menyimpan inventaris, transaksi stok, profil pengguna, dan riwayat analisis.">
+                        <TextBlock x:Name="DbPathText" VerticalAlignment="Center" Foreground="#5F6368" MaxWidth="420" TextWrapping="Wrap" />
+                    </ctl:SettingRow>
+                    <ctl:SettingRow Title="Cache medan" Description="Chunk elevasi disimpan di disk agar kunjungan ulang cepat tanpa unduhan ulang.">
                         <StackPanel Orientation="Horizontal" Spacing="12">
                             <TextBlock x:Name="CacheText" VerticalAlignment="Center" Foreground="#5F6368" />
                             <Button Click="ClearCache_Click" CornerRadius="18" Padding="18,8">
-                                <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="trash-2" Size="16" VerticalAlignment="Center" /><TextBlock Text="Clear" VerticalAlignment="Center" /></StackPanel>
+                                <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="trash-2" Size="16" VerticalAlignment="Center" /><TextBlock Text="Bersihkan" VerticalAlignment="Center" /></StackPanel>
                             </Button>
                         </StackPanel>
                     </ctl:SettingRow>
-                    <ctl:SettingRow Title="Data folder" Description="Settings, cache and the network log live here.">
+                    <ctl:SettingRow Title="Folder data" Description="Lokasi file pengaturan, database SQLite, cache, dan log jaringan.">
                         <Button Click="OpenFolder_Click" CornerRadius="18" Padding="18,8">
-                            <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="folder-open" Size="16" VerticalAlignment="Center" /><TextBlock Text="Open folder" VerticalAlignment="Center" /></StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="folder-open" Size="16" VerticalAlignment="Center" /><TextBlock Text="Buka folder" VerticalAlignment="Center" /></StackPanel>
                         </Button>
                     </ctl:SettingRow>
-                    <ctl:SettingRow Title="Network log" Description="Every request and fallback, useful when data will not load.">
+                    <ctl:SettingRow Title="Log jaringan" Description="Catatan setiap permintaan API dan fallback saat data gagal dimuat.">
                         <Button Click="OpenLog_Click" CornerRadius="18" Padding="18,8">
-                            <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="external-link" Size="16" VerticalAlignment="Center" /><TextBlock Text="Open log" VerticalAlignment="Center" /></StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="external-link" Size="16" VerticalAlignment="Center" /><TextBlock Text="Buka log" VerticalAlignment="Center" /></StackPanel>
                         </Button>
                     </ctl:SettingRow>
                 </StackPanel>
             </Border>
 
-            <!-- Shortcuts -->
+            <!-- Pintasan keyboard -->
             <Border Style="{StaticResource Card}">
                 <StackPanel Spacing="8">
-                    <ctl:CardHeader Icon="keyboard" Title="Keyboard shortcuts" />
+                    <ctl:CardHeader Icon="keyboard" Title="Pintasan Keyboard" />
                     <Grid ColumnSpacing="40" RowSpacing="6" Margin="0,8,0,0">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="220" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
-                        <TextBlock Text="Ctrl + K" FontWeight="SemiBold" /><TextBlock Grid.Column="1" Text="Search for a place" Foreground="#5F6368" />
-                        <TextBlock Grid.Row="1" Text="Ctrl + 1 … 5" FontWeight="SemiBold" /><TextBlock Grid.Row="1" Grid.Column="1" Text="Home, Plants, Weather, Inventory, Reports" Foreground="#5F6368" />
-                        <TextBlock Grid.Row="2" Text="Ctrl + ," FontWeight="SemiBold" /><TextBlock Grid.Row="2" Grid.Column="1" Text="Open settings" Foreground="#5F6368" />
-                        <TextBlock Grid.Row="3" Text="F5" FontWeight="SemiBold" /><TextBlock Grid.Row="3" Grid.Column="1" Text="Reload data for the current place" Foreground="#5F6368" />
+                        <TextBlock Text="Ctrl + K" FontWeight="SemiBold" /><TextBlock Grid.Column="1" Text="Cari lokasi" Foreground="#5F6368" />
+                        <TextBlock Grid.Row="1" Text="Ctrl + 1 … 6" FontWeight="SemiBold" /><TextBlock Grid.Row="1" Grid.Column="1" Text="Beranda, Tanaman, Cuaca, Inventaris, Riwayat Analisis, Laporan" Foreground="#5F6368" />
+                        <TextBlock Grid.Row="2" Text="Ctrl + ," FontWeight="SemiBold" /><TextBlock Grid.Row="2" Grid.Column="1" Text="Buka pengaturan" Foreground="#5F6368" />
+                        <TextBlock Grid.Row="3" Text="F5" FontWeight="SemiBold" /><TextBlock Grid.Row="3" Grid.Column="1" Text="Muat ulang data untuk lokasi saat ini" Foreground="#5F6368" />
                     </Grid>
                 </StackPanel>
             </Border>
 
-            <!-- About -->
+            <!-- Tentang -->
             <Border Style="{StaticResource Card}">
                 <StackPanel Spacing="8">
-                    <ctl:CardHeader Icon="info" Title="About" />
-                    <TextBlock Text="Veggify · crop planting planner" FontSize="16" FontWeight="Medium" Margin="0,8,0,0" />
+                    <ctl:CardHeader Icon="info" Title="Tentang Aplikasi" />
+                    <TextBlock Text="Veggify · Perencana Tanam &amp; Manajemen Pertanian" FontSize="16" FontWeight="Medium" Margin="0,8,0,0" />
                     <TextBlock TextWrapping="Wrap" Foreground="#5F6368" LineHeight="22"
-                               Text="Elevation: Open-Meteo, OpenTopoData (SRTM) and Open-Elevation. Climate: Open-Meteo archive and NASA POWER. Weather: Open-Meteo and MET Norway. Place search and maps: © OpenStreetMap contributors. Icons: Lucide (ISC). Font: Figtree (SIL Open Font License)." />
+                               Text="Elevasi: Open-Meteo, OpenTopoData (SRTM), dan Open-Elevation. Iklim: arsip Open-Meteo dan NASA POWER. Cuaca: Open-Meteo dan MET Norway. Pencarian lokasi &amp; peta: © kontributor OpenStreetMap. Ikon: Lucide (ISC). Font: Figtree (SIL Open Font License)." />
                 </StackPanel>
             </Border>
         </StackPanel>

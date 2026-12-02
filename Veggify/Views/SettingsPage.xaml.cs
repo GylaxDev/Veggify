@@ -11,7 +11,7 @@ namespace Veggify.Views;
 
 public sealed partial class SettingsPage : Page
 {
-    private static readonly string[] Pages = { "home", "plants", "weather", "inventory", "reports" };
+    private static readonly string[] Pages = { "home", "plants", "weather", "inventory", "history", "reports" };
     private static readonly string[] Sources = { "auto", "Open-Meteo", "OpenTopoData", "Open-Elevation" };
     private static readonly double[] Intervals = { 0, 10, 25, 50, 100, 250, 500 };
     private static AppSettings Cfg => AppSettings.Current;
@@ -31,7 +31,7 @@ public sealed partial class SettingsPage : Page
         var c = Cfg;
         StartBox.SelectedIndex = Math.Max(0, Array.IndexOf(Pages, c.StartPage));
         RememberSwitch.IsOn = c.RememberLastPlace;
-        DefaultPlaceText.Text = c.DefaultPlace?.Name ?? "None";
+        DefaultPlaceText.Text = c.DefaultPlace?.Name ?? "Belum diatur";
         ResBox.SelectedIndex = Math.Max(0, TerrainOptions.CellChoices.ToList().IndexOf(c.CellMeters));
         ChunkSlider.Value = c.ChunksPerSide;
         UpdateChunkValue();
@@ -51,7 +51,7 @@ public sealed partial class SettingsPage : Page
     private void UpdateChunkValue()
     {
         var o = new TerrainOptions(Cfg.CellMeters, (int)ChunkSlider.Value);
-        ChunkValue.Text = $"{o.ChunksPerSide}×{o.ChunksPerSide} · {o.SideKm:0.#} km square";
+        ChunkValue.Text = $"{o.ChunksPerSide}×{o.ChunksPerSide} · persegi {o.SideKm:0.#} km";
     }
 
     // ---------- general ----------
@@ -64,7 +64,7 @@ public sealed partial class SettingsPage : Page
         Cfg.Save();
         DefaultPlaceText.Text = a.LocationName;
     }
-    private void ClearDefault_Click(object s, RoutedEventArgs e) { Cfg.DefaultPlace = null; Cfg.Save(); DefaultPlaceText.Text = "None"; }
+    private void ClearDefault_Click(object s, RoutedEventArgs e) { Cfg.DefaultPlace = null; Cfg.Save(); DefaultPlaceText.Text = "Belum diatur"; }
 
     // ---------- terrain defaults ----------
     private void Res_Changed(object s, SelectionChangedEventArgs e)
@@ -171,15 +171,15 @@ public sealed partial class SettingsPage : Page
             text.Children.Add(new TextBlock { Text = p.Point.ToString(), FontSize = 13, Foreground = new SolidColorBrush(Color.FromArgb(255, 95, 99, 104)) });
             Grid.SetColumn(text, 1); g.Children.Add(text);
 
-            var open = new Button { CornerRadius = new CornerRadius(18), Padding = new Thickness(16, 6, 16, 6), Content = UiHelpers.IconLabel("scan-search", "Analyze") };
+            var open = new Button { CornerRadius = new CornerRadius(18), Padding = new Thickness(16, 6, 16, 6), Content = UiHelpers.IconLabel("scan-search", "Analisis") };
             open.Click += async (_, _) =>
             {
                 (App.MainWindow as Veggify.MainWindow)?.NavigateTo("home");
-                try { await App.Session.AnalyzeAsync(p.Point, p.Name, App.Session.TerrainOptions); } catch { }
+                try { await App.Session.AnalyzeAsync(p.Point, p.Name, App.Session.TerrainOptions, title: $"Analisis {p.Name}"); } catch { }
             };
             Grid.SetColumn(open, 2); g.Children.Add(open);
             var del = new Button { CornerRadius = new CornerRadius(18), Padding = new Thickness(12, 6, 12, 6), Content = new LucideIcon("trash-2", 16) };
-            ToolTipService.SetToolTip(del, "Remove");
+            ToolTipService.SetToolTip(del, "Hapus");
             del.Click += (_, _) => { Cfg.Places.Remove(p); Cfg.Save(); RefreshPlaces(); };
             Grid.SetColumn(del, 3); g.Children.Add(del);
             PlacesHost.Children.Add(g);
@@ -197,10 +197,21 @@ public sealed partial class SettingsPage : Page
     // ---------- storage ----------
     private void RefreshStorage()
     {
+        var dbPath = App.Session.InventoryStore.DatabasePath;
+        if (File.Exists(dbPath))
+        {
+            long bytesDb = new FileInfo(dbPath).Length;
+            DbPathText.Text = $"{dbPath} ({bytesDb / 1024.0:0.#} KB)";
+        }
+        else
+        {
+            DbPathText.Text = $"{dbPath} (belum dibuat)";
+        }
+
         var store = App.Session.Chunks.Store;
         if (store is null) { CacheText.Text = "–"; return; }
         var (files, bytes) = store.Usage();
-        CacheText.Text = $"{files} chunks · {bytes / 1024.0:0} KB";
+        CacheText.Text = $"{files} chunk · {bytes / 1024.0:0} KB";
     }
 
     private void ClearCache_Click(object s, RoutedEventArgs e)

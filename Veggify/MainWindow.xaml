@@ -13,7 +13,7 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <!-- ===== custom title bar: empty drag strip, no app name or icon ===== -->
+        <!-- ===== custom title bar: empty drag strip ===== -->
         <Grid x:Name="AppTitleBar" Grid.Row="0" Grid.ColumnSpan="2" Background="#FFFFFF" />
 
         <!-- ===== sidebar ===== -->
@@ -26,7 +26,7 @@
             </Grid.RowDefinitions>
 
             <StackPanel Orientation="Horizontal" Spacing="14" VerticalAlignment="Center" Padding="8,0,0,0">
-                <Button x:Name="MenuButton" Click="Menu_Click" Width="48" Height="48" Padding="0" Background="Transparent" BorderThickness="0" CornerRadius="24" ToolTipService.ToolTip="Collapse sidebar">
+                <Button x:Name="MenuButton" Click="Menu_Click" Width="48" Height="48" Padding="0" Background="Transparent" BorderThickness="0" CornerRadius="24" ToolTipService.ToolTip="Ciutkan / perluas bilah sisi">
                     <ctl:LucideIcon IconName="menu" Size="24" Foreground="#202124" />
                 </Button>
                 <StackPanel x:Name="BrandPanel" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
@@ -41,7 +41,7 @@
                     Style="{StaticResource AccentButtonStyle}">
                 <StackPanel Orientation="Horizontal" Spacing="14">
                     <ctl:LucideIcon IconName="plus" Size="22" Foreground="White" VerticalAlignment="Center" />
-                    <TextBlock x:Name="CreateLabel" Text="New analysis" FontSize="16" Foreground="White" VerticalAlignment="Center" />
+                    <TextBlock x:Name="CreateLabel" Text="Analisis Baru" FontSize="16" Foreground="White" VerticalAlignment="Center" />
                 </StackPanel>
             </Button>
 
@@ -49,31 +49,37 @@
                 <Button Tag="home" Click="Nav_Click" Style="{StaticResource NavButton}" PointerEntered="Nav_Enter" PointerExited="Nav_Exit">
                     <StackPanel Orientation="Horizontal" Spacing="18">
                         <ctl:LucideIcon IconName="house" Size="24" VerticalAlignment="Center" />
-                        <TextBlock Text="Home" FontSize="16" VerticalAlignment="Center" />
+                        <TextBlock Text="Beranda" FontSize="16" VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
                 <Button Tag="plants" Click="Nav_Click" Style="{StaticResource NavButton}" PointerEntered="Nav_Enter" PointerExited="Nav_Exit">
                     <StackPanel Orientation="Horizontal" Spacing="18">
                         <ctl:LucideIcon IconName="sprout" Size="24" VerticalAlignment="Center" />
-                        <TextBlock Text="Plants" FontSize="16" VerticalAlignment="Center" />
+                        <TextBlock Text="Tanaman" FontSize="16" VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
                 <Button Tag="weather" Click="Nav_Click" Style="{StaticResource NavButton}" PointerEntered="Nav_Enter" PointerExited="Nav_Exit">
                     <StackPanel Orientation="Horizontal" Spacing="18">
                         <ctl:LucideIcon IconName="cloud-sun" Size="24" VerticalAlignment="Center" />
-                        <TextBlock Text="Weather" FontSize="16" VerticalAlignment="Center" />
+                        <TextBlock Text="Cuaca" FontSize="16" VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
                 <Button Tag="inventory" Click="Nav_Click" Style="{StaticResource NavButton}" PointerEntered="Nav_Enter" PointerExited="Nav_Exit">
                     <StackPanel Orientation="Horizontal" Spacing="18">
                         <ctl:LucideIcon IconName="package" Size="24" VerticalAlignment="Center" />
-                        <TextBlock Text="Inventory" FontSize="16" VerticalAlignment="Center" />
+                        <TextBlock Text="Inventaris" FontSize="16" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+                <Button Tag="history" Click="Nav_Click" Style="{StaticResource NavButton}" PointerEntered="Nav_Enter" PointerExited="Nav_Exit">
+                    <StackPanel Orientation="Horizontal" Spacing="18">
+                        <ctl:LucideIcon IconName="history" Size="24" VerticalAlignment="Center" />
+                        <TextBlock Text="Riwayat Analisis" FontSize="16" VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
                 <Button Tag="reports" Click="Nav_Click" Style="{StaticResource NavButton}" PointerEntered="Nav_Enter" PointerExited="Nav_Exit">
                     <StackPanel Orientation="Horizontal" Spacing="18">
                         <ctl:LucideIcon IconName="file-text" Size="24" VerticalAlignment="Center" />
-                        <TextBlock Text="Reports" FontSize="16" VerticalAlignment="Center" />
+                        <TextBlock Text="Laporan" FontSize="16" VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
             </StackPanel>
@@ -83,7 +89,7 @@
                 <Button Tag="settings" Click="Nav_Click" Style="{StaticResource NavButton}" PointerEntered="Nav_Enter" PointerExited="Nav_Exit">
                     <StackPanel Orientation="Horizontal" Spacing="18">
                         <ctl:LucideIcon IconName="settings" Size="24" VerticalAlignment="Center" />
-                        <TextBlock Text="Settings" FontSize="16" VerticalAlignment="Center" />
+                        <TextBlock Text="Pengaturan" FontSize="16" VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
             </StackPanel>
@@ -97,7 +103,7 @@
                 <RowDefinition Height="30" />
             </Grid.RowDefinitions>
 
-            <Grid Margin="48,0,32,0" ColumnSpacing="16">
+            <Grid Margin="48,0,32,0" ColumnSpacing="14">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
@@ -111,7 +117,7 @@
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
                         <ctl:LucideIcon IconName="search" Size="22" Foreground="#202124" VerticalAlignment="Center" />
-                        <TextBox x:Name="TopSearch" Grid.Column="1" PlaceholderText="Search a place to analyse, e.g. Jember  (Ctrl+K)" FontSize="16"
+                        <TextBox x:Name="TopSearch" Grid.Column="1" PlaceholderText="Cari lokasi untuk dianalisis, mis. Jember  (Ctrl+K)" FontSize="16"
                                  Background="Transparent" BorderThickness="0" VerticalAlignment="Center" KeyDown="TopSearch_KeyDown">
                             <TextBox.Resources>
                                 <SolidColorBrush x:Key="TextControlBackground" Color="Transparent" />
@@ -137,7 +143,26 @@
                     </StackPanel>
                 </Border>
 
-                <PersonPicture Grid.Column="2" Width="44" Height="44" Initials="VA" VerticalAlignment="Center" />
+                <Button x:Name="ProfileButton" Grid.Column="2" Padding="6,4,14,4" CornerRadius="24" Background="#F7F7F7" BorderBrush="#E3E3E3" BorderThickness="1" VerticalAlignment="Center" ToolTipService.ToolTip="Profil Pengguna">
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <PersonPicture x:Name="UserAvatar" Width="34" Height="34" Initials="PG" VerticalAlignment="Center" />
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock x:Name="UserNameText" Text="Pengguna Lokal" FontSize="13" FontWeight="SemiBold" MaxWidth="150" TextTrimming="CharacterEllipsis" />
+                            <TextBlock x:Name="UserRoleText" Text="Profil belum diatur" FontSize="11" Foreground="#5F6368" MaxWidth="150" TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                    </StackPanel>
+                    <Button.Flyout>
+                        <MenuFlyout Placement="BottomEdgeAlignedRight">
+                            <MenuFlyoutItem x:Name="ProfileHeaderItem" IsEnabled="False" Text="Profil belum diatur" />
+                            <MenuFlyoutSeparator />
+                            <MenuFlyoutItem Text="Edit Profil" Click="EditProfile_Click" />
+                            <MenuFlyoutItem Text="Riwayat Analisis" Click="ProfileHistory_Click" />
+                            <MenuFlyoutItem Text="Pengaturan" Click="ProfileSettings_Click" />
+                            <MenuFlyoutSeparator />
+                            <MenuFlyoutItem x:Name="ResetProfileItem" Text="Reset Profil" Click="ResetProfile_Click" />
+                        </MenuFlyout>
+                    </Button.Flyout>
+                </Button>
             </Grid>
 
             <Frame x:Name="ContentFrame" Grid.Row="1" />
