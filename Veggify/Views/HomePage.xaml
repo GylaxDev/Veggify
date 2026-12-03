@@ -212,7 +212,7 @@
             <Border Grid.Row="6" Grid.Column="1" Style="{StaticResource Card}">
                 <StackPanel Spacing="12">
                     <Grid>
-                        <ctl:CardHeader Icon="history" Title="Aktivitas Analisis Terbaru" Accent="#268BD2" />
+                        <ctl:CardHeader Icon="history" Title="Aktivitas" Accent="#268BD2" />
                         <Button HorizontalAlignment="Right" VerticalAlignment="Center" Content="Lihat Semua" Padding="12,5" CornerRadius="14" Click="ViewHistory_Click" />
                     </Grid>
                     <Border x:Name="RecentAnalysesHost" />

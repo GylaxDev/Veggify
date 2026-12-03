@@ -65,10 +65,18 @@ public sealed class TerrainRenderer
     private double _cx, _cy, _scale, _cyaw, _syaw, _cp, _sp;
     private int _fw, _fh;
 
+    // atmospheric depth for the current frame
+    private float _zFar, _zSpan;
+    private uint _haze = Px.Rgb(241, 240, 221);
+
     public uint Background { get; set; } = Px.Rgb(244, 246, 243);
-    /// <summary>3-D view backdrop: soft mint at the top fading to sage.</summary>
-    public uint BackdropTop { get; set; } = Px.Rgb(243, 248, 240);
-    public uint BackdropBottom { get; set; } = Px.Rgb(222, 232, 222);
+    /// <summary>3-D view: pale sky above the haze line.</summary>
+    public uint SkyTop { get; set; } = Px.Rgb(214, 235, 241);
+    public uint SkyHorizon { get; set; } = Px.Rgb(249, 245, 226);
+    /// <summary>3-D view: hazy ground below the horizon.</summary>
+    public uint GroundFar { get; set; } = Px.Rgb(232, 240, 218);
+    public uint GroundNear { get; set; } = Px.Rgb(198, 219, 191);
+    public uint SunGlow { get; set; } = Px.Rgb(255, 249, 222);
     /// <summary>Metres represented by one frame pixel in the top-down map (valid after <see cref="Render"/>).</summary>
     public double MetersPerFramePixel => _t is null || _scale <= 0 ? 0 : _t.SideKm * 1000.0 / _scale;
     /// <summary>On-screen angle (degrees clockwise from up) of geographic north. Valid after <see cref="Render"/>.</summary>
@@ -199,13 +207,28 @@ public sealed class TerrainRenderer
     public RenderStats Render(PixelFrame f, ViewState view, RenderOptions opt)
     {
         bool is3d = view.Mode == ViewMode.Surface3D;
-        if (is3d) f.ClearGradient(BackdropTop, BackdropBottom); else f.Clear(Background);
-        if (_t is null || _base is null || _shade is null) return new RenderStats(0, 0, 0, 0, Array.Empty<ContourLabel>());
+        if (!is3d) f.Clear(Background);
+        if (_t is null || _base is null || _shade is null)
+        {
+            if (is3d) DrawBackdrop(f, 0.55f, 0.83f);
+            return new RenderStats(0, 0, 0, 0, Array.Empty<ContourLabel>());
+        }
         SetCamera(view, f.Width, f.Height);
 
         int n = _t.Size;
         double floorM = _t.MinElevation - Math.Max(0.18 * _t.ReliefMeters, 0.04 * _t.SideKm * 1000.0 / _exag);
-        if (is3d) DrawGroundShadow(f, floorM);
+        if (is3d)
+        {
+            var c0 = Proj(0, 0, floorM); var c1 = Proj(n - 1, 0, floorM);
+            var c2 = Proj(n - 1, n - 1, floorM); var c3 = Proj(0, n - 1, floorM);
+            _zFar = MathF.Min(MathF.Min(c0.Z, c1.Z), MathF.Min(c2.Z, c3.Z));
+            _zSpan = MathF.Max(1e-4f, MathF.Max(MathF.Max(c0.Z, c1.Z), MathF.Max(c2.Z, c3.Z)) - _zFar);
+            _haze = Px.Lerp(GroundFar, SkyHorizon, 0.45);
+            var (shadowX, shadowY) = SouthEastScreen(floorM);
+            DrawBackdrop(f, shadowX, shadowY);
+            DrawGroundShadow(f, floorM);
+        }
+
         int step = Math.Max(1, opt.Lod);
         var idx = new List<int>();
         for (int i = 0; i < n - 1; i += step) idx.Add(i);
@@ -223,6 +246,7 @@ public sealed class TerrainRenderer
                 // warm highlights, cool shadows
                 float k = Math.Clamp((s - 0.85f) / 0.45f, -1f, 1f);
                 float rr = Px.R(col) * s * (1 + 0.04f * k), gg = Px.G(col) * s, bb = Px.B(col) * s * (1 - 0.05f * k) + (k < 0 ? -k * 12f : 0f);
+                if (is3d) Haze(ref rr, ref gg, ref bb, p.Z);
                 verts[a, b] = new Vtx(p.X, p.Y, p.Z, rr, gg, bb);
             }
 
@@ -284,27 +308,149 @@ public sealed class TerrainRenderer
         return new RenderStats(interval, tris, polylines, points, labels);
     }
 
-    /// <summary>Soft drop shadow under the terrain block (drawn first; blends into the backdrop only).</summary>
+    /// <summary>
+    /// Procedural sky/ground backdrop: a soft sky gradient, a warm haze band at the horizon and a cooler
+    /// sage ground below it. The sun bloom follows the same north-west light as the terrain.
+    /// </summary>
+    private void DrawBackdrop(PixelFrame f, float shadowDirX, float shadowDirY)
+    {
+        int w = f.Width, h = f.Height;
+        const double horizon = 0.58;
+        const double band = 0.12;
+
+        // One colour per row, then a cheap separable glow - no per-pixel trig.
+        var rows = new uint[h];
+        for (int y = 0; y < h; y++)
+        {
+            double t = h > 1 ? y / (double)(h - 1) : 0;
+            double skyT = Math.Clamp(t / horizon, 0, 1);
+            uint sky = Px.Lerp(SkyTop, SkyHorizon, Smooth(skyT));
+            double groundT = Math.Clamp((t - horizon) / (1 - horizon), 0, 1);
+            uint ground = Px.Lerp(GroundFar, GroundNear, Smooth(groundT));
+            double blend = Smooth((t - (horizon - band)) / (2 * band));
+            rows[y] = Px.Lerp(sky, ground, blend);
+        }
+
+        // The sun sits opposite the shadow; as the camera orbits it follows the same world light as the terrain.
+        double sunX = w * 0.5 - shadowDirX * w * 0.34;
+        double sunY = h * 0.38 - shadowDirY * h * 0.30;
+        double sigX = Math.Max(1, w * 0.38), sigY = Math.Max(1, h * 0.34);
+        var gx = new float[w];
+        for (int x = 0; x < w; x++) { double d = (x - sunX) / sigX; gx[x] = (float)Math.Exp(-d * d); }
+        var gy = new float[h];
+        for (int y = 0; y < h; y++) { double d = (y - sunY) / sigY; gy[y] = (float)Math.Exp(-d * d); }
+
+        for (int y = 0; y < h; y++)
+        {
+            int row = y * w;
+            float rowGlow = gy[y] * 0.18f;
+            uint c = rows[y];
+            for (int x = 0; x < w; x++)
+            {
+                float glow = gx[x] * rowGlow;
+                f.Px[row + x] = glow > 0.003f ? Px.Blend(c, SunGlow, glow) : c;
+            }
+        }
+        Array.Fill(f.Z, float.NegativeInfinity);
+    }
+
+    private static double Smooth(double t)
+    {
+        t = Math.Clamp(t, 0, 1);
+        return t * t * (3 - 2 * t);
+    }
+
+    /// <summary>Soft aerial perspective: far geometry sinks toward the horizon haze.</summary>
+    private void Haze(ref float r, ref float g, ref float b, float z)
+    {
+        float t = Math.Clamp((_zFar + _zSpan * 0.50f - z) / (_zSpan * 0.50f), 0, 1);
+        t = t * t * (3 - 2 * t) * 0.16f;
+        if (t <= 0) return;
+        r += (Px.R(_haze) - r) * t;
+        g += (Px.G(_haze) - g) * t;
+        b += (Px.B(_haze) - b) * t;
+    }
+
+    /// <summary>Unit screen direction in which a north-west light casts its shadow (toward the south-east).</summary>
+    private (float X, float Y) SouthEastScreen(double floorM)
+    {
+        int n = _t!.Size;
+        var centre = Proj((n - 1) / 2.0, (n - 1) / 2.0, floorM);
+        var southEast = Proj((n - 1) / 2.0 + (n - 1) * 0.08, (n - 1) / 2.0 + (n - 1) * 0.08, floorM);
+        float dx = southEast.X - centre.X, dy = southEast.Y - centre.Y;
+        float len = MathF.Sqrt(dx * dx + dy * dy);
+        return len < 1e-3f ? (0.55f, 0.83f) : (dx / len, dy / len);
+    }
+
+    /// <summary>
+    /// Soft contact shadow under the terrain block. It follows the projected footprint (so it stays attached
+    /// while orbiting) and is pushed toward the south-east, away from the north-west light.
+    /// </summary>
     private void DrawGroundShadow(PixelFrame f, double floorM)
     {
         int n = _t!.Size;
-        var corners = new[] { Proj(0, 0, floorM), Proj(n - 1, 0, floorM), Proj(n - 1, n - 1, floorM), Proj(0, n - 1, floorM) };
-        float minX = corners.Min(c => c.X), maxX = corners.Max(c => c.X), minY = corners.Min(c => c.Y), maxY = corners.Max(c => c.Y);
-        float cx = (minX + maxX) / 2, cy = (minY + maxY) / 2 + (maxY - minY) * 0.10f;
-        float rx = (maxX - minX) / 2 * 1.12f, ry = (maxY - minY) / 2 * 1.18f;
-        if (rx < 8 || ry < 8) return;
-        int x0 = Math.Max(0, (int)(cx - rx)), x1 = Math.Min(f.Width - 1, (int)(cx + rx));
-        int y0 = Math.Max(0, (int)(cy - ry)), y1 = Math.Min(f.Height - 1, (int)(cy + ry));
-        uint dark = Px.Rgb(40, 52, 44);
+        var quad = new[] { Proj(0, 0, floorM), Proj(n - 1, 0, floorM), Proj(n - 1, n - 1, floorM), Proj(0, n - 1, floorM) };
+        float minX = quad.Min(c => c.X), maxX = quad.Max(c => c.X), minY = quad.Min(c => c.Y), maxY = quad.Max(c => c.Y);
+        float span = Math.Max(maxX - minX, maxY - minY);
+        if (span < 12) return;
+
+        // Light from the north-west: the shadow drifts south-east in world space.
+        var (dirX, dirY) = SouthEastScreen(floorM);
+        float shift = span * 0.045f;
+        float dx = dirX * shift, dy = dirY * shift;
+
+        var sx = new float[4]; var sy = new float[4];
+        for (int i = 0; i < 4; i++) { sx[i] = quad[i].X + dx; sy[i] = quad[i].Y + dy; }
+
+        // Orient each edge normal toward the quad centre, then signed distance is positive inside.
+        float ccx = sx.Average(), ccy = sy.Average();
+        var nx = new float[4]; var ny = new float[4];
+        int edges = 0;
+        for (int i = 0; i < 4; i++)
+        {
+            int j = (i + 1) % 4;
+            float ex = sx[j] - sx[i], ey = sy[j] - sy[i];
+            float l = MathF.Sqrt(ex * ex + ey * ey);
+            if (l < 1e-3f) { nx[i] = 0; ny[i] = 0; continue; }
+            float px = -ey / l, py = ex / l;
+            if (px * (ccx - (sx[i] + sx[j]) / 2) + py * (ccy - (sy[i] + sy[j]) / 2) < 0) { px = -px; py = -py; }
+            nx[i] = px; ny[i] = py;
+            edges++;
+        }
+        if (edges < 3) return;
+
+        float broad = Math.Max(4f, span * 0.080f), core = Math.Max(2f, span * 0.022f);
+        float bx0 = Math.Min(sx.Min(), minX) - broad, bx1 = Math.Max(sx.Max(), maxX) + broad;
+        float by0 = Math.Min(sy.Min(), minY) - broad, by1 = Math.Max(sy.Max(), maxY) + broad;
+        int x0 = Math.Max(0, (int)MathF.Floor(bx0)), x1 = Math.Min(f.Width - 1, (int)MathF.Ceiling(bx1));
+        int y0 = Math.Max(0, (int)MathF.Floor(by0)), y1 = Math.Min(f.Height - 1, (int)MathF.Ceiling(by1));
+        uint shadow = Px.Rgb(45, 58, 47);
         for (int y = y0; y <= y1; y++)
+        {
+            int row = y * f.Width;
             for (int x = x0; x <= x1; x++)
             {
-                float dx = (x - cx) / rx, dy = (y - cy) / ry, d = dx * dx + dy * dy;
-                if (d >= 1) continue;
-                float a = 0.26f * (1 - d) * (1 - d);
-                int i = y * f.Width + x;
-                f.Px[i] = Px.Blend(f.Px[i], dark, a);
+                float px = x + 0.5f, py = y + 0.5f;
+                float d = float.MaxValue;
+                for (int i = 0; i < 4; i++)
+                {
+                    if (nx[i] == 0 && ny[i] == 0) continue;
+                    d = MathF.Min(d, (px - sx[i]) * nx[i] + (py - sy[i]) * ny[i]);
+                }
+                if (d >= 0)
+                {
+                    int i = row + x;
+                    f.Px[i] = Px.Blend(f.Px[i], shadow, 0.24f);
+                    continue;
+                }
+                float aB = Math.Clamp(1 + d / broad, 0, 1);
+                float aC = Math.Clamp(1 + d / core, 0, 1);
+                float a = 0.13f * aB * aB + 0.10f * aC * aC;
+                if (a < 0.004f) continue;
+                int k = row + x;
+                f.Px[k] = Px.Blend(f.Px[k], shadow, a);
             }
+        }
     }
 
     /// <summary>Earth-coloured side walls so the terrain reads as a solid block.</summary>
@@ -312,18 +458,22 @@ public sealed class TerrainRenderer
     {
         var t = _t!;
         int n = t.Size;
-        uint bottom = Px.Rgb(74, 56, 44);
+        uint bottom = Px.Rgb(84, 62, 45);
 
         Vtx Top(int r, int c, float lit)
         {
             var p = Proj(c, r, t[r, c]);
-            uint col = Px.Lerp(_base![r, c], Px.Rgb(120, 92, 70), 0.55);
-            return new Vtx(p.X, p.Y, p.Z, Px.R(col) * lit, Px.G(col) * lit, Px.B(col) * lit);
+            uint col = Px.Lerp(_base![r, c], Px.Rgb(120, 92, 70), 0.40);
+            float rr = Px.R(col) * lit, gg = Px.G(col) * lit, bb = Px.B(col) * lit;
+            Haze(ref rr, ref gg, ref bb, p.Z);
+            return new Vtx(p.X, p.Y, p.Z, rr, gg, bb);
         }
         Vtx Bot(int r, int c, float lit)
         {
             var p = Proj(c, r, floorM);
-            return new Vtx(p.X, p.Y, p.Z, Px.R(bottom) * lit, Px.G(bottom) * lit, Px.B(bottom) * lit);
+            float rr = Px.R(bottom) * lit, gg = Px.G(bottom) * lit, bb = Px.B(bottom) * lit;
+            Haze(ref rr, ref gg, ref bb, p.Z);
+            return new Vtx(p.X, p.Y, p.Z, rr, gg, bb);
         }
         void Strip(Func<int, (int R, int C)> at, float lit)
         {

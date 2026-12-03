@@ -85,7 +85,7 @@ public sealed partial class HomePage : Page
                 },
             };
 
-            // 2. Aktivitas Analisis Terbaru
+            // 2. Aktivitas
             if (recent.Count == 0)
             {
                 RecentAnalysesHost.Child = UiHelpers.EmptyState("history", "Belum ada riwayat analisis", "Gunakan tombol Analisis Baru untuk menjalankan dan menyimpan analisis pertama Anda.");
