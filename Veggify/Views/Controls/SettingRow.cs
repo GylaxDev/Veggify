@@ -1,4 +1,5 @@
 using Microsoft.UI.Xaml;
+using Veggify.Services;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Markup;
 using Microsoft.UI.Xaml.Media;
@@ -28,9 +29,9 @@ public sealed class SettingRow : UserControl
         var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Spacing = 2, Margin = new Thickness(0, 0, 24, 0) };
         text.Children.Add(new TextBlock { Text = Title, FontSize = 16 });
         if (!string.IsNullOrEmpty(Description))
-            text.Children.Add(new TextBlock { Text = Description, FontSize = 13, TextWrapping = TextWrapping.Wrap, Foreground = new SolidColorBrush(Color.FromArgb(255, 95, 99, 104)) });
+            text.Children.Add(new TextBlock { Text = Description, FontSize = 13, TextWrapping = TextWrapping.Wrap, Foreground = new SolidColorBrush(Theme.Muted) });
 
-        var g = new Grid { Padding = new Thickness(0, 14, 0, 14), BorderThickness = new Thickness(0, 0, 0, 1), BorderBrush = new SolidColorBrush(Color.FromArgb(255, 238, 238, 238)) };
+        var g = new Grid { Padding = new Thickness(0, 14, 0, 14), BorderThickness = new Thickness(0, 0, 0, 1), BorderBrush = new SolidColorBrush(Theme.Line) };
         g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         g.Children.Add(text);

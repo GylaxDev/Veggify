@@ -18,56 +18,92 @@
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
-            <!-- hero banner -->
-            <Border x:Name="Hero" Grid.ColumnSpan="3" CornerRadius="24" Background="#FAF5EE" MinHeight="260">
+            <!-- hero banner: foto kebun sayur + scrim hijau tua -->
+            <Border x:Name="Hero" Grid.ColumnSpan="3" CornerRadius="28" MinHeight="300">
+                <Border.Background>
+                    <ImageBrush ImageSource="ms-appx:///Assets/Images/hero-greens.jpg" Stretch="UniformToFill" AlignmentX="Center" AlignmentY="Center" />
+                </Border.Background>
                 <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="1.3*" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-                    <StackPanel Margin="48,36,24,36" Spacing="14" VerticalAlignment="Center">
+                    <!-- scrim: hijau hutan di kiri agar teks terbaca, terbuka ke foto di kanan -->
+                    <Border CornerRadius="28">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0.35" EndPoint="1,0.65">
+                                <GradientStop Color="#F00F2E1B" Offset="0.0" />
+                                <GradientStop Color="#E00F2E1B" Offset="0.38" />
+                                <GradientStop Color="#8C14452A" Offset="0.64" />
+                                <GradientStop Color="#1F14452A" Offset="1.0" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                    <!-- vinyet bawah: menenggelamkan pinggir foto -->
+                    <Border CornerRadius="28" IsHitTestVisible="False">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Color="#00000000" Offset="0.6" />
+                                <GradientStop Color="#590A2012" Offset="1.0" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+
+                    <!-- penanda titik analisis (cincin radar) -->
+                    <Grid HorizontalAlignment="Right" VerticalAlignment="Center" Width="300" Height="300" Margin="0,0,80,0" IsHitTestVisible="False">
+                        <Ellipse Width="260" Height="260" Stroke="#99FFFFFF" StrokeThickness="1.5" />
+                        <Ellipse Width="170" Height="170" Stroke="#80FFFFFF" StrokeThickness="1.5" StrokeDashArray="3 4" />
+                        <Ellipse Width="70" Height="70" Fill="#26C6E78B" Stroke="#B3D6F0A5" StrokeThickness="1.5" />
+                        <Ellipse Width="12" Height="12" Fill="#D6F0A5" />
+                    </Grid>
+
+                    <StackPanel Margin="48,40,24,40" Spacing="14" VerticalAlignment="Center" HorizontalAlignment="Left" MaxWidth="660">
                         <StackPanel Orientation="Horizontal" Spacing="10">
-                            <ctl:LucideIcon IconName="map-pin" Size="22" Foreground="#202124" VerticalAlignment="Center" />
-                            <TextBlock Text="Analisis lokasi" FontSize="15" Foreground="#5F6368" VerticalAlignment="Center" />
+                            <Border Width="32" Height="32" CornerRadius="16" Background="#2EFFFFFF" BorderBrush="#40FFFFFF" BorderThickness="1">
+                                <ctl:LucideIcon IconName="map-pin" Size="17" Foreground="#E3F2C7" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <TextBlock Text="Analisis lokasi" FontSize="15" FontWeight="Medium" Foreground="#D6F0A5" VerticalAlignment="Center" />
                         </StackPanel>
-                        <TextBlock x:Name="PlaceText" Text="Memuat…" FontSize="44" FontWeight="Normal" TextWrapping="Wrap" LineHeight="50" />
-                        <TextBlock x:Name="HeroDesc" FontSize="16" Foreground="#5F6368" TextWrapping="Wrap" MaxWidth="560"
+                        <TextBlock x:Name="PlaceText" Text="Memuat…" FontSize="46" FontWeight="SemiBold" Foreground="White" TextWrapping="Wrap" LineHeight="52" />
+                        <TextBlock x:Name="HeroDesc" FontSize="16" Foreground="#D8E8DA" TextWrapping="Wrap" MaxWidth="560"
                                    Text="Kesesuaian tanaman, topografi lahan, dan prakiraan cuaca 7 hari untuk lokasi ini berdasarkan data elevasi, riwayat iklim, dan cuaca terkini." />
                         <StackPanel x:Name="ChipsHost" Orientation="Horizontal" Spacing="8" />
                         <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,6,0,0">
                             <Button Style="{StaticResource AccentButtonStyle}" Height="48" Padding="22,0" CornerRadius="24" Click="HeroPlants_Click">
+                                <Button.Resources>
+                                    <SolidColorBrush x:Key="AccentButtonBackground" Color="#C6E78B" />
+                                    <SolidColorBrush x:Key="AccentButtonBackgroundPointerOver" Color="#D6F0A5" />
+                                    <SolidColorBrush x:Key="AccentButtonBackgroundPressed" Color="#B3D974" />
+                                    <SolidColorBrush x:Key="AccentButtonForeground" Color="#12301D" />
+                                    <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="#12301D" />
+                                    <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="#12301D" />
+                                </Button.Resources>
                                 <StackPanel Orientation="Horizontal" Spacing="10">
-                                    <ctl:LucideIcon IconName="sprout" Size="18" Foreground="White" VerticalAlignment="Center" />
-                                    <TextBlock Text="Buka perencana tanaman" Foreground="White" VerticalAlignment="Center" />
+                                    <ctl:LucideIcon IconName="sprout" Size="18" Foreground="#12301D" VerticalAlignment="Center" />
+                                    <TextBlock Text="Buka perencana tanaman" Foreground="#12301D" FontWeight="SemiBold" VerticalAlignment="Center" />
                                 </StackPanel>
                             </Button>
                             <Button Height="48" Padding="22,0" CornerRadius="24" Click="Retry_Click" x:Name="HeroRefresh">
+                                <Button.Resources>
+                                    <SolidColorBrush x:Key="ButtonBackground" Color="#2EFFFFFF" />
+                                    <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#47FFFFFF" />
+                                    <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#24FFFFFF" />
+                                    <SolidColorBrush x:Key="ButtonBorderBrush" Color="#66FFFFFF" />
+                                    <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="#99FFFFFF" />
+                                    <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="#4DFFFFFF" />
+                                    <SolidColorBrush x:Key="ButtonForeground" Color="White" />
+                                    <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="White" />
+                                    <SolidColorBrush x:Key="ButtonForegroundPressed" Color="White" />
+                                </Button.Resources>
                                 <StackPanel Orientation="Horizontal" Spacing="10">
-                                    <ctl:LucideIcon IconName="refresh-cw" Size="18" Foreground="#202124" VerticalAlignment="Center" />
-                                    <TextBlock Text="Muat ulang data" VerticalAlignment="Center" />
+                                    <ctl:LucideIcon IconName="refresh-cw" Size="18" Foreground="White" VerticalAlignment="Center" />
+                                    <TextBlock Text="Muat ulang data" Foreground="White" VerticalAlignment="Center" />
                                 </StackPanel>
                             </Button>
                         </StackPanel>
-                        <TextBlock x:Name="StatusLine" FontSize="12" Foreground="#5F6368" TextTrimming="CharacterEllipsis" />
+                        <TextBlock x:Name="StatusLine" FontSize="12" Foreground="#B9D2BD" TextTrimming="CharacterEllipsis" />
                     </StackPanel>
 
-                    <Border Grid.Column="1" CornerRadius="0,24,24,0">
-                        <Border.Background>
-                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                <GradientStop Color="#EFE6D3" Offset="0.0" />
-                                <GradientStop Color="#FBC02D" Offset="0.38" />
-                                <GradientStop Color="#A9C6D6" Offset="0.72" />
-                                <GradientStop Color="#A79F93" Offset="1.0" />
-                            </LinearGradientBrush>
-                        </Border.Background>
-                        <Grid>
-                            <Ellipse Width="240" Height="240" Stroke="#D9FFFFFF" StrokeThickness="1.5" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                            <Ellipse Width="170" Height="170" Stroke="#B3FFFFFF" StrokeThickness="1.5" StrokeDashArray="3 4" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="120,40,0,0" />
-                            <Ellipse Width="9" Height="9" Fill="#FFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-110,130,0" />
-                        </Grid>
-                    </Border>
+                    <TextBlock Text="Foto: Markus Winkler / Unsplash" FontSize="10" Foreground="#B3FFFFFF" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,20,12" IsHitTestVisible="False" />
                 </Grid>
             </Border>
 
@@ -82,7 +118,7 @@
                     <ContentControl x:Name="BannerIconHost" VerticalAlignment="Center" />
                     <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
                         <TextBlock x:Name="BannerTitle" FontWeight="SemiBold" FontSize="14" />
-                        <TextBlock x:Name="BannerDetail" FontSize="12" Foreground="#5F6368" TextWrapping="Wrap" />
+                        <TextBlock x:Name="BannerDetail" FontSize="12" Foreground="{ThemeResource VgMuted}" TextWrapping="Wrap" />
                     </StackPanel>
                     <Button x:Name="RetryButton" Grid.Column="2" Click="Retry_Click" CornerRadius="10" Padding="16,8" VerticalAlignment="Center">
                         <StackPanel Orientation="Horizontal" Spacing="8">
@@ -96,7 +132,7 @@
             <!-- KPI strip -->
             <Grid x:Name="KpiHost" Grid.Row="2" Grid.ColumnSpan="3" ColumnSpacing="16" />
 
-            <Border Grid.Row="3" Grid.Column="0" Style="{StaticResource Card}">
+            <Border Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" Style="{StaticResource Card}">
                 <StackPanel Spacing="12">
                     <ctl:CardHeader Icon="chart-spline" Title="Tren Iklim" Accent="#268BD2" />
                     <Border x:Name="TrendsHost" />
@@ -104,36 +140,32 @@
                 </StackPanel>
             </Border>
 
-            <Border Grid.Row="3" Grid.Column="1" Style="{StaticResource Card}">
+            <Border Grid.Row="4" Grid.Column="0" Style="{StaticResource Card}">
                 <StackPanel Spacing="12">
                     <ctl:CardHeader Icon="award" Title="Peringkat Tanaman" Accent="#2E7D32" />
                     <Border x:Name="GradesHost" />
-                    <TextBlock x:Name="CoverageTitle" FontSize="12" FontWeight="SemiBold" Foreground="#5F6368" />
+                    <TextBlock x:Name="CoverageTitle" FontSize="12" FontWeight="SemiBold" Foreground="{ThemeResource VgMuted}" />
                     <Border x:Name="CoverageHost" />
                     <TextBlock x:Name="CoverageCaption" Style="{StaticResource Caption2}" />
                 </StackPanel>
             </Border>
 
-            <Border Grid.Row="3" Grid.Column="2" Style="{StaticResource Card}">
-                <StackPanel Spacing="12">
-                    <ctl:CardHeader Icon="cloud-sun" Title="Cuaca" Accent="#EF6C00" />
-                    <Grid ColumnSpacing="14">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <ContentControl x:Name="WeatherIconHost" VerticalAlignment="Center" />
-                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                            <TextBlock x:Name="TempText" FontSize="34" FontWeight="SemiBold" Text="–" />
-                            <TextBlock x:Name="DescText" Foreground="#5F6368" TextWrapping="Wrap" />
+            <Border x:Name="WeatherCard" Grid.Row="3" Grid.Column="0" CornerRadius="28" Padding="26,22" RequestedTheme="Dark" BorderThickness="0" Background="#2D5688">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Cuaca saat ini" FontSize="14" FontWeight="SemiBold" Foreground="#B8FFFFFF" />
+                    <Grid>
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Left">
+                            <TextBlock x:Name="TempText" HorizontalAlignment="Left" FontSize="64" FontWeight="SemiBold" Text="–" />
+                            <TextBlock x:Name="DescText" Foreground="#CCFFFFFF" TextWrapping="Wrap" MaxWidth="210" HorizontalAlignment="Left" TextAlignment="Left" Margin="3,0,0,0" />
                         </StackPanel>
+                        <ContentControl x:Name="WeatherIconHost" HorizontalAlignment="Right" VerticalAlignment="Top" />
                     </Grid>
-                    <Border x:Name="WeatherStatsHost" />
+                    <Border x:Name="WeatherStatsHost" Margin="0,8,0,0" />
                     <Border x:Name="WeatherSparkHost" />
                 </StackPanel>
             </Border>
 
-            <Border Grid.Row="4" Grid.Column="0" Style="{StaticResource Card}">
+            <Border Grid.Row="4" Grid.Column="1" Style="{StaticResource Card}">
                 <StackPanel Spacing="12">
                     <ctl:CardHeader Icon="trending-up" Title="Prakiraan Tanam" Accent="#7CB342" />
                     <Border x:Name="ForecastHost" />
@@ -141,28 +173,28 @@
                 </StackPanel>
             </Border>
 
-            <Border Grid.Row="4" Grid.Column="1" Style="{StaticResource Card}">
+            <Border Grid.Row="4" Grid.Column="2" Style="{StaticResource Card}">
                 <StackPanel Spacing="12">
                     <ctl:CardHeader Icon="wallet" Title="Estimasi Ekonomi" Accent="#2E7D32" />
                     <Border x:Name="FinanceHost" />
                 </StackPanel>
             </Border>
 
-            <Border Grid.Row="4" Grid.Column="2" Style="{StaticResource Card}">
+            <Border Grid.Row="5" Grid.Column="2" Style="{StaticResource Card}">
                 <StackPanel Spacing="12">
                     <ctl:CardHeader Icon="mountain" Title="Profil Lahan" Accent="#8B6B4A" />
                     <Border x:Name="SiteHost" />
                 </StackPanel>
             </Border>
 
-            <Border Grid.Row="5" Grid.ColumnSpan="2" Style="{StaticResource Card}">
+            <Border Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Style="{StaticResource Card}">
                 <StackPanel Spacing="12">
                     <ctl:CardHeader Icon="calendar-days" Title="Prakiraan 7 Hari" Accent="#268BD2" />
                     <Border x:Name="OutlookHost" />
                 </StackPanel>
             </Border>
 
-            <Border Grid.Row="5" Grid.Column="2" Style="{StaticResource Card}">
+            <Border Grid.Row="6" Grid.Column="0" Style="{StaticResource Card}">
                 <StackPanel Spacing="12">
                     <ctl:CardHeader Icon="tractor" Title="Saran Lapangan" Accent="#C62828" />
                     <Border x:Name="AdvisoryHost" />
@@ -170,7 +202,7 @@
             </Border>
 
             <!-- Baris Database Real-time (Row 6) -->
-            <Border Grid.Row="6" Grid.Column="0" Style="{StaticResource Card}">
+            <Border Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="3" Style="{StaticResource Card}">
                 <StackPanel Spacing="12">
                     <ctl:CardHeader Icon="database" Title="Ringkasan Database" Accent="#1F5130" />
                     <Border x:Name="DbStatsHost" />

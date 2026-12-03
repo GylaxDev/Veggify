@@ -30,6 +30,7 @@ public sealed partial class SettingsPage : Page
     {
         var c = Cfg;
         StartBox.SelectedIndex = Math.Max(0, Array.IndexOf(Pages, c.StartPage));
+        DarkSwitch.IsOn = c.DarkMode;
         RememberSwitch.IsOn = c.RememberLastPlace;
         DefaultPlaceText.Text = c.DefaultPlace?.Name ?? "Belum diatur";
         ResBox.SelectedIndex = Math.Max(0, TerrainOptions.CellChoices.ToList().IndexOf(c.CellMeters));
@@ -56,6 +57,7 @@ public sealed partial class SettingsPage : Page
 
     // ---------- general ----------
     private void StartBox_Changed(object s, SelectionChangedEventArgs e) { if (_loading) return; Cfg.StartPage = Pages[Math.Max(0, StartBox.SelectedIndex)]; Cfg.Save(); }
+    private void Dark_Toggled(object s, RoutedEventArgs e) { if (_loading) return; Cfg.DarkMode = DarkSwitch.IsOn; Cfg.Save(); }
     private void Remember_Toggled(object s, RoutedEventArgs e) { if (_loading) return; Cfg.RememberLastPlace = RememberSwitch.IsOn; Cfg.Save(); }
     private void UseCurrent_Click(object s, RoutedEventArgs e)
     {
@@ -120,8 +122,8 @@ public sealed partial class SettingsPage : Page
         var rows = new List<(TextBlock Result, Border Dot)>();
         foreach (var c in checks)
         {
-            var dot = new Border { Width = 10, Height = 10, CornerRadius = new CornerRadius(5), Background = new SolidColorBrush(Color.FromArgb(255, 189, 189, 189)), VerticalAlignment = VerticalAlignment.Center };
-            var res = new TextBlock { Text = "checking…", Foreground = new SolidColorBrush(Color.FromArgb(255, 95, 99, 104)) };
+            var dot = new Border { Width = 10, Height = 10, CornerRadius = new CornerRadius(5), Background = new SolidColorBrush(Theme.Muted), VerticalAlignment = VerticalAlignment.Center };
+            var res = new TextBlock { Text = "checking…", Foreground = new SolidColorBrush(Theme.Muted) };
             var g = new Grid { ColumnSpacing = 14, Padding = new Thickness(0, 6, 0, 6) };
             g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             g.ColumnDefinitions.Add(new ColumnDefinition());
@@ -160,7 +162,7 @@ public sealed partial class SettingsPage : Page
         PlacesHost.Children.Clear();
         foreach (var p in Cfg.Places.ToList())
         {
-            var g = new Grid { Padding = new Thickness(0, 10, 0, 10), ColumnSpacing = 12, BorderThickness = new Thickness(0, 0, 0, 1), BorderBrush = new SolidColorBrush(Color.FromArgb(255, 238, 238, 238)) };
+            var g = new Grid { Padding = new Thickness(0, 10, 0, 10), ColumnSpacing = 12, BorderThickness = new Thickness(0, 0, 0, 1), BorderBrush = new SolidColorBrush(Theme.Line) };
             g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             g.ColumnDefinitions.Add(new ColumnDefinition());
             g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
@@ -168,7 +170,7 @@ public sealed partial class SettingsPage : Page
             g.Children.Add(new LucideIcon("star", 20, new SolidColorBrush(Color.FromArgb(255, 251, 192, 45))) { VerticalAlignment = VerticalAlignment.Center });
             var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
             text.Children.Add(new TextBlock { Text = p.Name, FontSize = 16 });
-            text.Children.Add(new TextBlock { Text = p.Point.ToString(), FontSize = 13, Foreground = new SolidColorBrush(Color.FromArgb(255, 95, 99, 104)) });
+            text.Children.Add(new TextBlock { Text = p.Point.ToString(), FontSize = 13, Foreground = new SolidColorBrush(Theme.Muted) });
             Grid.SetColumn(text, 1); g.Children.Add(text);
 
             var open = new Button { CornerRadius = new CornerRadius(18), Padding = new Thickness(16, 6, 16, 6), Content = UiHelpers.IconLabel("scan-search", "Analisis") };

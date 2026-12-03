@@ -17,25 +17,25 @@
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
-                <Border Width="52" Height="52" CornerRadius="16" Background="#FAF5EE">
-                    <ctl:LucideIcon IconName="sprout" Size="26" Foreground="#202124" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <Border Width="52" Height="52" CornerRadius="16" Background="{ThemeResource VgMint}">
+                    <ctl:LucideIcon IconName="sprout" Size="26" Foreground="{ThemeResource VgText}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                 </Border>
                 <StackPanel VerticalAlignment="Center">
                     <TextBlock Text="Tanaman" FontSize="30" FontWeight="Medium" />
-                    <TextBlock Text="Jelajahi medan lahan dan lihat tanaman yang paling cocok." FontSize="14" Foreground="#5F6368" />
+                    <TextBlock Text="Jelajahi medan lahan dan lihat tanaman yang paling cocok." FontSize="14" Foreground="{ThemeResource VgMuted}" />
                 </StackPanel>
             </StackPanel>
 
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
-                <Border Background="#F7F7F7" BorderBrush="#E3E3E3" BorderThickness="1" CornerRadius="22" Padding="16,0" Height="44">
+                <Border Background="{ThemeResource VgSubtle}" BorderBrush="{ThemeResource VgBorder}" BorderThickness="1" CornerRadius="22" Padding="16,0" Height="44">
                     <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
-                        <ctl:LucideIcon IconName="map-pin" Size="18" Foreground="#202124" VerticalAlignment="Center" />
+                        <ctl:LucideIcon IconName="map-pin" Size="18" Foreground="{ThemeResource VgText}" VerticalAlignment="Center" />
                         <TextBlock x:Name="PlaceLabel" FontSize="15" FontWeight="Medium" MaxWidth="320" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
-                        <TextBlock x:Name="CoordText" FontSize="13" Foreground="#5F6368" VerticalAlignment="Center" />
+                        <TextBlock x:Name="CoordText" FontSize="13" Foreground="{ThemeResource VgMuted}" VerticalAlignment="Center" />
                     </StackPanel>
                 </Border>
                 <Button x:Name="StarButton" Width="44" Height="44" Padding="0" CornerRadius="22" Click="Star_Click" ToolTipService.ToolTip="Simpan lokasi ini">
-                    <ctl:LucideIcon x:Name="StarIcon" IconName="star" Size="20" Foreground="#5F6368" />
+                    <ctl:LucideIcon x:Name="StarIcon" IconName="star" Size="20" Foreground="{ThemeResource VgMuted}" />
                 </Button>
                 <Button x:Name="PlacesButton" Height="44" Padding="18,0" CornerRadius="22">
                     <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="map-pin-plus" Size="18" VerticalAlignment="Center" /><TextBlock Text="Lokasi" VerticalAlignment="Center" /></StackPanel>
@@ -43,7 +43,7 @@
                         <MenuFlyout x:Name="PlacesFlyout" Opening="Places_Opening" Placement="BottomEdgeAlignedRight" />
                     </Button.Flyout>
                 </Button>
-                <Button x:Name="HeaderAnalyze" Style="{StaticResource AccentButtonStyle}" Height="44" Padding="20,0" CornerRadius="22" Click="Analyze_Click">
+                <Button x:Name="HeaderAnalyze" Style="{StaticResource PrimaryButton}" Height="44" Padding="20,0" CornerRadius="22" Click="Analyze_Click">
                     <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="scan-search" Size="18" VerticalAlignment="Center" /><TextBlock Text="Analisis" VerticalAlignment="Center" /></StackPanel>
                 </Button>
             </StackPanel>
@@ -64,7 +64,7 @@
 
                     <!-- view + layer switches -->
                     <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="16">
-                        <Border Background="#F2FFFFFF" BorderBrush="#1F000000" BorderThickness="1" CornerRadius="22" Padding="4">
+                        <Border Background="{ThemeResource VgGlass}" BorderBrush="{ThemeResource VgBorder}" BorderThickness="1" CornerRadius="22" Padding="4">
                             <StackPanel Orientation="Horizontal" Spacing="2">
                                 <Button x:Name="Seg3D" Tag="3d" Click="Seg_Click" Style="{StaticResource SegButton}">
                                     <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="rotate-3d" Size="18" VerticalAlignment="Center" /><TextBlock Text="3D" FontSize="14" VerticalAlignment="Center" /></StackPanel>
@@ -74,7 +74,7 @@
                                 </Button>
                             </StackPanel>
                         </Border>
-                        <Border Background="#F2FFFFFF" BorderBrush="#1F000000" BorderThickness="1" CornerRadius="22" Padding="4">
+                        <Border Background="{ThemeResource VgGlass}" BorderBrush="{ThemeResource VgBorder}" BorderThickness="1" CornerRadius="22" Padding="4">
                             <StackPanel Orientation="Horizontal" Spacing="2">
                                 <Button x:Name="SegElev" Tag="elev" Click="Seg_Click" Style="{StaticResource SegButton}">
                                     <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="mountain" Size="18" VerticalAlignment="Center" /><TextBlock Text="Elevasi" FontSize="14" VerticalAlignment="Center" /></StackPanel>
@@ -88,20 +88,20 @@
 
                     <!-- how to move around -->
                     <Button x:Name="HintButton" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="16" Width="44" Height="44" Padding="0" CornerRadius="22"
-                            Background="#F2FFFFFF" BorderBrush="#1F000000">
-                        <ctl:LucideIcon IconName="info" Size="20" Foreground="#202124" />
+                            Background="{ThemeResource VgGlass}" BorderBrush="{ThemeResource VgBorder}">
+                        <ctl:LucideIcon IconName="info" Size="20" Foreground="{ThemeResource VgText}" />
                     </Button>
 
                     <!-- legend -->
-                    <Border HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="16" Background="#F2FFFFFF" BorderBrush="#1F000000" BorderThickness="1" CornerRadius="18" Padding="18,14">
+                    <Border HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="16" Background="{ThemeResource VgGlass}" BorderBrush="{ThemeResource VgBorder}" BorderThickness="1" CornerRadius="18" Padding="18,14">
                         <StackPanel Spacing="6">
                             <TextBlock x:Name="LegendCaption" FontSize="14" FontWeight="Medium" />
                             <Border x:Name="LegendBar" Width="240" Height="12" CornerRadius="6" />
                             <Grid Width="240">
-                                <TextBlock x:Name="LegendMin" FontSize="12" Foreground="#5F6368" />
-                                <TextBlock x:Name="LegendMax" FontSize="12" Foreground="#5F6368" HorizontalAlignment="Right" />
+                                <TextBlock x:Name="LegendMin" FontSize="12" Foreground="{ThemeResource VgMuted}" />
+                                <TextBlock x:Name="LegendMax" FontSize="12" Foreground="{ThemeResource VgMuted}" HorizontalAlignment="Right" />
                             </Grid>
-                            <TextBlock x:Name="ContourInfo" FontSize="12" Foreground="#5F6368" />
+                            <TextBlock x:Name="ContourInfo" FontSize="12" Foreground="{ThemeResource VgMuted}" />
                         </StackPanel>
                     </Border>
 
@@ -119,7 +119,7 @@
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
 
-                    <Border Background="#F3F3F3" CornerRadius="24" Padding="4" Margin="0,0,8,0">
+                    <Border Background="{ThemeResource VgHover}" CornerRadius="24" Padding="4" Margin="0,0,8,0">
                         <Grid ColumnSpacing="2">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" /><ColumnDefinition Width="*" /><ColumnDefinition Width="*" />
@@ -141,15 +141,15 @@
                         <ScrollViewer x:Name="CropsPanel" VerticalScrollBarVisibility="Auto">
                             <StackPanel Spacing="16" Padding="0,0,10,8">
                                 <Grid>
-                                    <TextBlock Text="Peringkat kesesuaian tanaman untuk area ini" FontSize="14" Foreground="#5F6368" VerticalAlignment="Center" />
-                                    <TextBlock x:Name="CropCount" HorizontalAlignment="Right" FontSize="14" Foreground="#5F6368" />
+                                    <TextBlock Text="Peringkat kesesuaian tanaman untuk area ini" FontSize="14" Foreground="{ThemeResource VgMuted}" VerticalAlignment="Center" />
+                                    <TextBlock x:Name="CropCount" HorizontalAlignment="Right" FontSize="14" Foreground="{ThemeResource VgMuted}" />
                                 </Grid>
                                 <ListView x:Name="RankList" SelectionChanged="Rank_SelectionChanged" ScrollViewer.VerticalScrollMode="Disabled" ScrollViewer.VerticalScrollBarVisibility="Hidden" SelectionMode="Single">
                                     <ListView.Resources>
-                                        <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="#F5EEE0" />
-                                        <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="#F1E8D6" />
-                                        <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPressed" Color="#EDE2CC" />
-                                        <SolidColorBrush x:Key="ListViewItemSelectionIndicatorBrush" Color="#1F5130" />
+                                        <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="{ThemeResource VgMintColor}" />
+                                        <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="{ThemeResource VgMintHoverColor}" />
+                                        <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPressed" Color="{ThemeResource VgMintPressedColor}" />
+                                        <SolidColorBrush x:Key="ListViewItemSelectionIndicatorBrush" Color="{ThemeResource VgAccentColor}" />
                                     </ListView.Resources>
                                     <ListView.ItemTemplate>
                                         <DataTemplate x:DataType="vm:CropRow">
@@ -164,7 +164,7 @@
                                                 </Border>
                                                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                                     <TextBlock Text="{x:Bind Name}" FontSize="16" FontWeight="Medium" />
-                                                    <TextBlock Text="{x:Bind Subtitle}" FontSize="13" Foreground="#5F6368" />
+                                                    <TextBlock Text="{x:Bind Subtitle}" FontSize="13" Foreground="{ThemeResource VgMuted}" />
                                                 </StackPanel>
                                                 <TextBlock Grid.Column="2" Text="{x:Bind ScoreText}" FontSize="16" FontWeight="Medium" VerticalAlignment="Center" />
                                             </Grid>
@@ -172,7 +172,7 @@
                                     </ListView.ItemTemplate>
                                 </ListView>
 
-                                <Border Background="#F7F7F7" BorderBrush="#E3E3E3" BorderThickness="1" CornerRadius="20" Padding="20">
+                                <Border Background="{ThemeResource VgSubtle}" BorderBrush="{ThemeResource VgBorder}" BorderThickness="1" CornerRadius="20" Padding="20">
                                     <StackPanel Spacing="12">
                                         <TextBlock x:Name="DetailTitle" FontSize="20" FontWeight="Medium" TextWrapping="Wrap" />
                                         <TextBlock x:Name="DetailText" FontSize="14" TextWrapping="Wrap" LineHeight="22" />
@@ -194,7 +194,7 @@
                                 <TextBlock x:Name="ForecastCaption" Style="{StaticResource Caption2}" FontSize="13" />
 
                                 <TextBlock Text="Medan dan iklim" FontSize="16" FontWeight="SemiBold" Margin="0,12,0,0" />
-                                <Border Background="#F7F7F7" BorderBrush="#E3E3E3" BorderThickness="1" CornerRadius="18" Padding="18">
+                                <Border Background="{ThemeResource VgSubtle}" BorderBrush="{ThemeResource VgBorder}" BorderThickness="1" CornerRadius="18" Padding="18">
                                     <TextBlock x:Name="TerrainInfo" FontSize="14" TextWrapping="Wrap" LineHeight="22" />
                                 </Border>
                             </StackPanel>
@@ -216,13 +216,13 @@
                                     <x:String>Kasar · 400 m per sel</x:String>
                                 </ComboBox>
                                 <Slider x:Name="ChunkSlider" Header="Chunk per sisi" Minimum="1" Maximum="9" StepFrequency="1" TickFrequency="1" Value="3" ValueChanged="Chunk_SliderChanged" />
-                                <TextBlock x:Name="EstimateText" FontSize="13" Foreground="#5F6368" TextWrapping="Wrap" />
-                                <Button x:Name="AnalyzeButton" Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Stretch" Height="48" CornerRadius="24" Click="Analyze_Click">
+                                <TextBlock x:Name="EstimateText" FontSize="13" Foreground="{ThemeResource VgMuted}" TextWrapping="Wrap" />
+                                <Button x:Name="AnalyzeButton" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Stretch" Height="48" CornerRadius="24" Click="Analyze_Click">
                                     <StackPanel Orientation="Horizontal" Spacing="10"><ctl:LucideIcon IconName="scan-search" Size="18" VerticalAlignment="Center" /><TextBlock Text="Analisis medan" VerticalAlignment="Center" /></StackPanel>
                                 </Button>
-                                <TextBlock x:Name="StatusText" FontSize="13" Foreground="#5F6368" TextWrapping="Wrap" />
+                                <TextBlock x:Name="StatusText" FontSize="13" Foreground="{ThemeResource VgMuted}" TextWrapping="Wrap" />
 
-                                <Border Background="#F7F7F7" BorderBrush="#E3E3E3" BorderThickness="1" CornerRadius="20" Padding="16">
+                                <Border Background="{ThemeResource VgSubtle}" BorderBrush="{ThemeResource VgBorder}" BorderThickness="1" CornerRadius="20" Padding="16">
                                     <StackPanel Spacing="10">
                                         <TextBlock Text="Peta chunk (utara di atas)" FontSize="14" FontWeight="SemiBold" />
                                         <Grid x:Name="ChunkGrid" Width="240" Height="240" HorizontalAlignment="Center" />
@@ -231,7 +231,7 @@
                                             <StackPanel Orientation="Horizontal" Spacing="6"><Border Width="12" Height="12" CornerRadius="4" Background="#81C784" /><TextBlock Text="diunduh" FontSize="12" /></StackPanel>
                                             <StackPanel Orientation="Horizontal" Spacing="6"><Border Width="12" Height="12" CornerRadius="4" Background="#EF9A9A" /><TextBlock Text="gagal" FontSize="12" /></StackPanel>
                                         </StackPanel>
-                                        <TextBlock x:Name="ChunkStatsText" FontSize="13" Foreground="#5F6368" TextWrapping="Wrap" />
+                                        <TextBlock x:Name="ChunkStatsText" FontSize="13" Foreground="{ThemeResource VgMuted}" TextWrapping="Wrap" />
                                         <Button x:Name="ClearCacheButton" HorizontalAlignment="Stretch" Click="ClearCache_Click">
                                             <StackPanel Orientation="Horizontal" Spacing="8"><ctl:LucideIcon IconName="trash-2" Size="16" VerticalAlignment="Center" /><TextBlock Text="Bersihkan cache chunk" VerticalAlignment="Center" /></StackPanel>
                                         </Button>

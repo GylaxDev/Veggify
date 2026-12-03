@@ -7,12 +7,12 @@
         <StackPanel Margin="48,4,32,32" Spacing="20">
             <Grid Margin="0,4,0,6">
                 <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
-                    <Border Width="52" Height="52" CornerRadius="16" Background="#FAF5EE">
-                        <ctl:LucideIcon IconName="cloud-sun" Size="26" Foreground="#202124" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    <Border Width="52" Height="52" CornerRadius="16" Background="{ThemeResource VgMint}">
+                        <ctl:LucideIcon IconName="cloud-sun" Size="26" Foreground="{ThemeResource VgText}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
                     <StackPanel VerticalAlignment="Center">
                         <TextBlock x:Name="TitleText" FontSize="32" FontWeight="Medium" Text="Cuaca" />
-                        <TextBlock x:Name="SubText" FontSize="14" Foreground="#5F6368" TextWrapping="Wrap" />
+                        <TextBlock x:Name="SubText" FontSize="14" Foreground="{ThemeResource VgMuted}" TextWrapping="Wrap" />
                     </StackPanel>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Right" VerticalAlignment="Center">
@@ -23,7 +23,7 @@
                 </StackPanel>
             </Grid>
 
-            <TextBlock x:Name="EmptyText" Visibility="Collapsed" Foreground="#5F6368" TextWrapping="Wrap"
+            <TextBlock x:Name="EmptyText" Visibility="Collapsed" Foreground="{ThemeResource VgMuted}" TextWrapping="Wrap"
                        Text="Belum ada data cuaca. Jalankan analisis di halaman Tanaman atau tekan Perbarui." />
 
             <StackPanel x:Name="Body" Spacing="20">

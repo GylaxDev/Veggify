@@ -30,7 +30,7 @@ public static class UiHelpers
             };
             Grid.SetColumn(bar, i);
             g.Children.Add(bar);
-            var lbl = new TextBlock { Text = labels[i], FontSize = 10, HorizontalAlignment = HorizontalAlignment.Center, Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 95, 99, 104)) };
+            var lbl = new TextBlock { Text = labels[i], FontSize = 10, HorizontalAlignment = HorizontalAlignment.Center, Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Theme.Muted) };
             Grid.SetColumn(lbl, i); Grid.SetRow(lbl, 1);
             g.Children.Add(lbl);
         }
@@ -42,7 +42,7 @@ public static class UiHelpers
         var g = new Grid();
         g.ColumnDefinitions.Add(new ColumnDefinition());
         g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        g.Children.Add(new TextBlock { Text = key, Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 95, 99, 104)) });
+        g.Children.Add(new TextBlock { Text = key, Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Theme.Muted) });
         var v = new TextBlock { Text = value, FontWeight = bold ? FontWeights.SemiBold : FontWeights.Normal };
         Grid.SetColumn(v, 1);
         g.Children.Add(v);
@@ -81,22 +81,22 @@ public static class UiHelpers
     /// <summary>Headline metric tile in the Kaggle "category tile" style: light fill, outline, icon top-right.</summary>
     public static Border KpiTile(string title, string value, string sub, Color accent, string icon = "activity")
     {
-        var muted = Brush(Hex(95, 99, 104));
+        var muted = Brush(Theme.Muted);
         var head = new Grid();
         head.ColumnDefinitions.Add(new ColumnDefinition());
         head.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         head.Children.Add(new TextBlock { Text = title, FontSize = 14, FontWeight = FontWeights.SemiBold, Foreground = muted, VerticalAlignment = VerticalAlignment.Center });
-        var ic = new LucideIcon(icon, 22, Brush(Hex(32, 33, 36)), 1.6) { VerticalAlignment = VerticalAlignment.Center };
+        var ic = new LucideIcon(icon, 20, Brush(Theme.Muted), 1.6) { VerticalAlignment = VerticalAlignment.Center };
         Grid.SetColumn(ic, 1); head.Children.Add(ic);
 
         var stack = new StackPanel { Spacing = 4 };
         stack.Children.Add(head);
-        stack.Children.Add(new TextBlock { Text = value, FontSize = 26, FontWeight = new Windows.UI.Text.FontWeight { Weight = 500 }, TextTrimming = TextTrimming.CharacterEllipsis });
+        stack.Children.Add(new TextBlock { Text = value, FontSize = 28, FontWeight = new Windows.UI.Text.FontWeight { Weight = 600 }, TextTrimming = TextTrimming.CharacterEllipsis });
         stack.Children.Add(new TextBlock { Text = sub, FontSize = 13, Foreground = muted, TextTrimming = TextTrimming.CharacterEllipsis });
         return new Border
         {
-            Background = Brush(Hex(247, 247, 247)), CornerRadius = new CornerRadius(18), Padding = new Thickness(20, 16, 20, 16),
-            BorderBrush = Brush(Hex(227, 227, 227)), BorderThickness = new Thickness(1), Child = stack,
+            Background = Brush(Theme.Surface), CornerRadius = new CornerRadius(22), Padding = new Thickness(20, 16, 20, 16),
+            BorderBrush = Brush(Theme.Border), BorderThickness = new Thickness(1), Child = stack,
         };
     }
 
@@ -107,7 +107,7 @@ public static class UiHelpers
         var g = new Grid { Height = height };
         g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(Math.Max(value01, 0.0001), GridUnitType.Star) });
         g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(Math.Max(1 - value01, 0.0001), GridUnitType.Star) });
-        var track = new Border { Background = new SolidColorBrush(Hex(0, 0, 0, 22)), CornerRadius = new CornerRadius(height / 2) };
+        var track = new Border { Background = new SolidColorBrush(Theme.Track), CornerRadius = new CornerRadius(height / 2) };
         Grid.SetColumnSpan(track, 2);
         g.Children.Add(track);
         g.Children.Add(new Border { Background = new SolidColorBrush(color), CornerRadius = new CornerRadius(height / 2) });
@@ -121,7 +121,7 @@ public static class UiHelpers
         g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(labelWidth) });
         g.ColumnDefinitions.Add(new ColumnDefinition());
         g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        g.Children.Add(new TextBlock { Text = label, FontSize = 12, Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 95, 99, 104)), VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis });
+        g.Children.Add(new TextBlock { Text = label, FontSize = 12, Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Theme.Muted), VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis });
         var bar = HBar(value01, color);
         bar.VerticalAlignment = VerticalAlignment.Center;
         Grid.SetColumn(bar, 1); g.Children.Add(bar);
@@ -158,7 +158,7 @@ public static class UiHelpers
         var c = LevelColor(a.Level);
         var text = new StackPanel { Spacing = 1 };
         text.Children.Add(new TextBlock { Text = a.Title, FontWeight = FontWeights.SemiBold, FontSize = 13 });
-        text.Children.Add(new TextBlock { Text = a.Detail, FontSize = 12, Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 95, 99, 104)), TextWrapping = TextWrapping.Wrap, MaxLines = compact ? 2 : 0, TextTrimming = TextTrimming.CharacterEllipsis });
+        text.Children.Add(new TextBlock { Text = a.Detail, FontSize = 12, Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Theme.Muted), TextWrapping = TextWrapping.Wrap, MaxLines = compact ? 2 : 0, TextTrimming = TextTrimming.CharacterEllipsis });
         var g = new Grid { ColumnSpacing = 10 };
         g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(4) });
         g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
@@ -176,15 +176,15 @@ public static class UiHelpers
         var s = new StackPanel { Spacing = 1 };
         var top = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6 };
         top.Children.Add(new LucideIcon(icon, 15, new SolidColorBrush(Hex(46, 110, 58))) { VerticalAlignment = VerticalAlignment.Center });
-        top.Children.Add(new TextBlock { Text = caption, FontSize = 12, Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 95, 99, 104)) });
+        top.Children.Add(new TextBlock { Text = caption, FontSize = 12, Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Theme.Muted) });
         s.Children.Add(top);
         s.Children.Add(new TextBlock { Text = value, FontSize = 20, FontWeight = FontWeights.SemiBold });
-        s.Children.Add(new TextBlock { Text = hint, FontSize = 11, Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 95, 99, 104)), TextTrimming = TextTrimming.CharacterEllipsis });
-        return new Border { Background = new SolidColorBrush(Hex(244, 246, 244)), CornerRadius = new CornerRadius(12), Padding = new Thickness(12, 9, 12, 9), Child = s };
+        s.Children.Add(new TextBlock { Text = hint, FontSize = 11, Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Theme.Muted), TextTrimming = TextTrimming.CharacterEllipsis });
+        return new Border { Background = new SolidColorBrush(Theme.Tile), CornerRadius = new CornerRadius(12), Padding = new Thickness(12, 9, 12, 9), Child = s };
     }
 
-    public static TextBlock Caption(string text) => new() { Text = text, FontSize = 12, Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 95, 99, 104)), TextWrapping = TextWrapping.Wrap };
-    public static TextBlock SectionTitle(string text) => new() { Text = text, FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 95, 99, 104)), CharacterSpacing = 40 };
+    public static TextBlock Caption(string text) => new() { Text = text, FontSize = 12, Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Theme.Muted), TextWrapping = TextWrapping.Wrap };
+    public static TextBlock SectionTitle(string text) => new() { Text = text, FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Theme.Muted), CharacterSpacing = 40 };
 
     // ---------- icons & states ----------
     /// <summary>Maps the emoji used by the advisory rules to Lucide icon names.</summary>
@@ -214,9 +214,9 @@ public static class UiHelpers
         var s = new StackPanel { Spacing = 6, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Padding = new Thickness(0, 14, 0, 14) };
         if (loading) s.Children.Add(new ProgressRing { Width = 26, Height = 26, IsActive = true, HorizontalAlignment = HorizontalAlignment.Center });
         else s.Children.Add(new LucideIcon(icon, 28, new SolidColorBrush(Hex(120, 134, 124))) { HorizontalAlignment = HorizontalAlignment.Center });
-        s.Children.Add(new TextBlock { Text = title, FontSize = 13, FontWeight = FontWeights.SemiBold, Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 95, 99, 104)), HorizontalAlignment = HorizontalAlignment.Center, TextAlignment = TextAlignment.Center });
+        s.Children.Add(new TextBlock { Text = title, FontSize = 13, FontWeight = FontWeights.SemiBold, Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Theme.Muted), HorizontalAlignment = HorizontalAlignment.Center, TextAlignment = TextAlignment.Center });
         if (!string.IsNullOrEmpty(detail))
-            s.Children.Add(new TextBlock { Text = detail, FontSize = 12, Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 95, 99, 104)), TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center, MaxWidth = 260, HorizontalAlignment = HorizontalAlignment.Center });
+            s.Children.Add(new TextBlock { Text = detail, FontSize = 12, Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Theme.Muted), TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center, MaxWidth = 260, HorizontalAlignment = HorizontalAlignment.Center });
         return s;
     }
 }

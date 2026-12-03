@@ -385,15 +385,15 @@ public sealed partial class PlantsPage : Page
     private void UpdateStar()
     {
         bool saved = AppSettings.Current.IsSaved(_target);
-        StarIcon.Foreground = new SolidColorBrush(saved ? UiHelpers.Hex(251, 192, 45) : UiHelpers.Hex(95, 99, 104));
+        StarIcon.Foreground = new SolidColorBrush(saved ? UiHelpers.Hex(251, 192, 45) : Theme.Muted);
         ToolTipService.SetToolTip(StarButton, saved ? "Hapus dari lokasi tersimpan" : "Simpan lokasi ini");
     }
 
     // ---------- Tabs and segmented switches ----------
     private static void Select(Button b, bool on)
     {
-        b.Background = new SolidColorBrush(on ? UiHelpers.Hex(31, 31, 31) : Colors.Transparent);
-        b.Foreground = new SolidColorBrush(on ? Colors.White : UiHelpers.Hex(95, 99, 104));
+        b.Background = new SolidColorBrush(on ? Theme.SegOn : Colors.Transparent);
+        b.Foreground = new SolidColorBrush(on ? Theme.SegOnFg : Theme.Muted);
     }
 
     private void StyleControls()

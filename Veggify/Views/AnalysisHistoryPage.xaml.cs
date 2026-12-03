@@ -150,7 +150,7 @@ public sealed partial class AnalysisHistoryPage : Page
             DetailHost.Children.Add(new TextBlock
             {
                 Text = "Pilih salah satu riwayat analisis di sebelah kiri untuk melihat detail lengkap, membuka ulang lokasi, atau mengekspor hasil.",
-                Foreground = UiHelpers.Brush(UiHelpers.Hex(95, 99, 104)),
+                Foreground = UiHelpers.Brush(Theme.Muted),
                 TextWrapping = TextWrapping.Wrap,
             });
             return;
@@ -158,7 +158,7 @@ public sealed partial class AnalysisHistoryPage : Page
 
         ActionPanel.Visibility = Visibility.Visible;
         DetailHost.Children.Add(new TextBlock { Text = rec.Title, FontSize = 20, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
-        DetailHost.Children.Add(new TextBlock { Text = $"{rec.DateText} · {rec.Category} · Status: {rec.Status}", FontSize = 13, Foreground = UiHelpers.Brush(UiHelpers.Hex(95, 99, 104)), TextWrapping = TextWrapping.Wrap });
+        DetailHost.Children.Add(new TextBlock { Text = $"{rec.DateText} · {rec.Category} · Status: {rec.Status}", FontSize = 13, Foreground = UiHelpers.Brush(Theme.Muted), TextWrapping = TextWrapping.Wrap });
 
         DetailHost.Children.Add(SectionCard("Lokasi & Konfigurasi", new[]
         {
@@ -231,8 +231,8 @@ public sealed partial class AnalysisHistoryPage : Page
         foreach (var (k, v) in rows) stack.Children.Add(UiHelpers.KeyValue(k, v));
         return new Border
         {
-            Background = UiHelpers.Brush(UiHelpers.Hex(247, 247, 247)),
-            BorderBrush = UiHelpers.Brush(UiHelpers.Hex(227, 227, 227)),
+            Background = UiHelpers.Brush(Theme.Subtle),
+            BorderBrush = UiHelpers.Brush(Theme.Border),
             BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(14),
             Padding = new Thickness(14, 10, 14, 10),

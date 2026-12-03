@@ -19,16 +19,16 @@
 
         <!-- shown until a terrain has been analysed -->
         <StackPanel x:Name="EmptyPanel" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="10" IsHitTestVisible="False">
-            <Border Width="72" Height="72" CornerRadius="24" Background="#FAF5EE" HorizontalAlignment="Center">
-                <ctl:LucideIcon IconName="mountain" Size="34" Foreground="#202124" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            <Border Width="72" Height="72" CornerRadius="24" Background="{ThemeResource VgMint}" HorizontalAlignment="Center">
+                <ctl:LucideIcon IconName="mountain" Size="34" Foreground="{ThemeResource VgText}" HorizontalAlignment="Center" VerticalAlignment="Center" />
             </Border>
             <TextBlock Text="No terrain yet" FontSize="18" FontWeight="Medium" HorizontalAlignment="Center" />
-            <TextBlock Text="Search a place and press Analyze terrain to see it in 3D." FontSize="14" Foreground="#5F6368" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="280" />
+            <TextBlock Text="Search a place and press Analyze terrain to see it in 3D." FontSize="14" Foreground="{ThemeResource VgMuted}" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="280" />
         </StackPanel>
 
         <!-- floating navigation tools (siblings of Surface, so clicks never start a drag) -->
         <Border HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,16,0" CornerRadius="20" Padding="4"
-                Background="#F2FFFFFF" BorderBrush="#1F000000" BorderThickness="1">
+                Background="{ThemeResource VgGlass}" BorderBrush="{ThemeResource VgBorder}" BorderThickness="1">
             <StackPanel Spacing="2">
                 <Button x:Name="CompassButton" Click="Compass_Click" Width="44" Height="44" Padding="0" Background="Transparent" BorderThickness="0" CornerRadius="16"
                         ToolTipService.ToolTip="North · click to reset the view">
@@ -40,16 +40,16 @@
                         </ctl:LucideIcon>
                     </Grid>
                 </Button>
-                <Border Height="1" Background="#E3E3E3" Margin="8,2" />
+                <Border Height="1" Background="{ThemeResource VgBorder}" Margin="8,2" />
                 <Button Click="ZoomIn_Click" Width="44" Height="44" Padding="0" Background="Transparent" BorderThickness="0" CornerRadius="16" ToolTipService.ToolTip="Zoom in">
-                    <ctl:LucideIcon IconName="zoom-in" Size="22" Foreground="#202124" />
+                    <ctl:LucideIcon IconName="zoom-in" Size="22" Foreground="{ThemeResource VgText}" />
                 </Button>
                 <Button Click="ZoomOut_Click" Width="44" Height="44" Padding="0" Background="Transparent" BorderThickness="0" CornerRadius="16" ToolTipService.ToolTip="Zoom out">
-                    <ctl:LucideIcon IconName="zoom-out" Size="22" Foreground="#202124" />
+                    <ctl:LucideIcon IconName="zoom-out" Size="22" Foreground="{ThemeResource VgText}" />
                 </Button>
-                <Border Height="1" Background="#E3E3E3" Margin="8,2" />
+                <Border Height="1" Background="{ThemeResource VgBorder}" Margin="8,2" />
                 <Button Click="Reset_Click" Width="44" Height="44" Padding="0" Background="Transparent" BorderThickness="0" CornerRadius="16" ToolTipService.ToolTip="Reset view (double-click the terrain)">
-                    <ctl:LucideIcon IconName="rotate-3d" Size="22" Foreground="#202124" />
+                    <ctl:LucideIcon IconName="rotate-3d" Size="22" Foreground="{ThemeResource VgText}" />
                 </Button>
             </StackPanel>
         </Border>

@@ -14,11 +14,16 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
+    <ApplicationIcon>Assets\Veggify.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <!-- Figtree (SIL Open Font License) - copied next to the exe so ms-appx:///Assets/Fonts/ resolves -->
     <Content Include="Assets\Fonts\*.ttf" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets\Fonts\OFL-Figtree.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- hero banner photo (Unsplash, Markus Winkler) -->
+    <Content Include="Assets\Images\*.jpg;Assets\Images\*.png;Assets\Veggify.ico" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.11" />

@@ -1,4 +1,5 @@
 using Microsoft.UI;
+using Veggify.Services;
 using Microsoft.UI.Text;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -29,11 +30,11 @@ public sealed class CardHeader : UserControl
 
     private void Rebuild()
     {
-        var icon = new LucideIcon(Icon, 24, new SolidColorBrush(Color.FromArgb(255, 32, 33, 36)), 1.6) { VerticalAlignment = VerticalAlignment.Center };
+        var icon = new LucideIcon(Icon, 24, new SolidColorBrush(Theme.Ink), 1.6) { VerticalAlignment = VerticalAlignment.Center };
         var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-        text.Children.Add(new TextBlock { Text = Title, FontSize = 20, FontWeight = new Windows.UI.Text.FontWeight { Weight = 500 }, Foreground = new SolidColorBrush(Color.FromArgb(255, 32, 33, 36)) });
+        text.Children.Add(new TextBlock { Text = Title, FontSize = 20, FontWeight = new Windows.UI.Text.FontWeight { Weight = 500 }, Foreground = new SolidColorBrush(Theme.Ink) });
         if (!string.IsNullOrEmpty(Subtitle))
-            text.Children.Add(new TextBlock { Text = Subtitle, FontSize = 13, Foreground = new SolidColorBrush(Color.FromArgb(255, 95, 99, 104)) });
+            text.Children.Add(new TextBlock { Text = Subtitle, FontSize = 13, Foreground = new SolidColorBrush(Theme.Muted) });
         var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 14 };
         row.Children.Add(icon);
         row.Children.Add(text);

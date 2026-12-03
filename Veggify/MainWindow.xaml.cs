@@ -16,10 +16,11 @@ namespace Veggify;
 
 public sealed partial class MainWindow : Window
 {
-    private static readonly Color Ink = Color.FromArgb(255, 32, 33, 36);
-    private static readonly Color Muted = Color.FromArgb(255, 95, 99, 104);
-    private static readonly Color Selected = Color.FromArgb(255, 250, 245, 236);
-    private static readonly Color Hover = Color.FromArgb(255, 243, 243, 243);
+    private static Color Ink => Theme.Ink;
+    private static Color Muted => Theme.Muted;
+    private static Color Selected => Theme.IsDark ? Color.FromArgb(46, 214, 240, 165) : Color.FromArgb(44, 46, 125, 60);   // translucent so the sidebar photo shows through
+    private static Color Hover => Color.FromArgb(Theme.IsDark ? (byte)22 : (byte)14, Ink.R, Ink.G, Ink.B);   // opacity-based hover
+    private bool _wasDark = Theme.IsDark;
 
     private readonly Dictionary<string, Type> _pages = new()
     {
@@ -41,6 +42,14 @@ public sealed partial class MainWindow : Window
         InitializeComponent();
         Title = "Veggify";
         SetupTitleBar();
+        ApplyTheme();
+        try { AppWindow.SetIcon(System.IO.Path.Combine(AppContext.BaseDirectory, "Assets", "Veggify.ico")); } catch { }
+        AppSettings.Current.Changed += () =>
+        {
+            if (Theme.IsDark == _wasDark) return;
+            _wasDark = Theme.IsDark;
+            DispatcherQueue.TryEnqueue(() => { ApplyTheme(); Navigate(_current); UpdateStatus(); });
+        };
         AppWindow.Resize(new SizeInt32(1480, 900));
         Navigate(_pages.ContainsKey(AppSettings.Current.StartPage) ? AppSettings.Current.StartPage : "home");
         UpdateStatus();
@@ -67,15 +76,21 @@ public sealed partial class MainWindow : Window
     {
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(AppTitleBar);
+    }
 
+    /// <summary>Applies the light/dark scheme to the window chrome and everything under Root.</summary>
+    private void ApplyTheme()
+    {
+        Root.RequestedTheme = Theme.IsDark ? ElementTheme.Dark : ElementTheme.Light;
+        SidebarBg.Opacity = Theme.IsDark ? 0.22 : 0.16;   // subtle photo wash behind the nav
         var bar = AppWindow.TitleBar;
         bar.ButtonBackgroundColor = Colors.Transparent;
         bar.ButtonInactiveBackgroundColor = Colors.Transparent;
         bar.ButtonForegroundColor = Ink;
         bar.ButtonInactiveForegroundColor = Muted;
-        bar.ButtonHoverBackgroundColor = Hover;
+        bar.ButtonHoverBackgroundColor = Theme.Hover;
         bar.ButtonHoverForegroundColor = Ink;
-        bar.ButtonPressedBackgroundColor = Color.FromArgb(255, 233, 233, 233);
+        bar.ButtonPressedBackgroundColor = Theme.Mint;
         bar.ButtonPressedForegroundColor = Ink;
     }
 
@@ -115,6 +130,7 @@ public sealed partial class MainWindow : Window
             { HasData: true } => ("circle-check", "Data langsung", Color.FromArgb(255, 27, 94, 32), Color.FromArgb(255, 227, 241, 229)),
             _ => ("circle-alert", "Belum dimuat", Color.FromArgb(255, 90, 100, 94), Color.FromArgb(255, 238, 240, 238)),
         };
+        if (Theme.IsDark) { bg = Color.FromArgb(60, fg.R, fg.G, fg.B); fg = Palette.Lerp(fg, Colors.White, 0.65); }
         bool loading = icon.Length == 0;
         StateRing.IsActive = loading;
         StateRing.Visibility = loading ? Visibility.Visible : Visibility.Collapsed;
@@ -384,13 +400,11 @@ public sealed partial class MainWindow : Window
     }
 
     // ----- sidebar -----
-    private void Menu_Click(object sender, RoutedEventArgs e) => SetSidebarCollapsed(!_collapsed);
-
     private void SetSidebarCollapsed(bool collapsed)
     {
         _collapsed = collapsed;
         SidebarCol.Width = new GridLength(_collapsed ? 92 : 288);
-        BrandPanel.Visibility = _collapsed ? Visibility.Collapsed : Visibility.Visible;
+        BrandText.Visibility = _collapsed ? Visibility.Collapsed : Visibility.Visible;
         CreateLabel.Visibility = _collapsed ? Visibility.Collapsed : Visibility.Visible;
         foreach (var b in NavPanel.Children.OfType<Button>().Concat(BottomNav.Children.OfType<Button>()))
             if (b.Content is StackPanel { Children.Count: > 1 } sp) sp.Children[1].Visibility = _collapsed ? Visibility.Collapsed : Visibility.Visible;

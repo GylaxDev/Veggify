@@ -1,3 +1,4 @@
+using Microsoft.UI;
 using Microsoft.UI.Text;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -98,8 +99,8 @@ public sealed partial class HomePage : Page
                     {
                         HorizontalAlignment = HorizontalAlignment.Stretch,
                         HorizontalContentAlignment = HorizontalAlignment.Stretch,
-                        Background = UiHelpers.Brush(UiHelpers.Hex(247, 247, 247)),
-                        BorderBrush = UiHelpers.Brush(UiHelpers.Hex(227, 227, 227)),
+                        Background = UiHelpers.Brush(Theme.Subtle),
+                        BorderBrush = UiHelpers.Brush(Theme.Border),
                         BorderThickness = new Thickness(1),
                         CornerRadius = new CornerRadius(12),
                         Padding = new Thickness(12, 8, 12, 8),
@@ -109,8 +110,8 @@ public sealed partial class HomePage : Page
                     row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
                     var left = new StackPanel { Spacing = 2 };
                     left.Children.Add(new TextBlock { Text = rec.Title, FontSize = 13, FontWeight = FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis });
-                    left.Children.Add(new TextBlock { Text = $"{rec.LocationName} · {rec.CropSummary}", FontSize = 11, Foreground = UiHelpers.Brush(UiHelpers.Hex(95, 99, 104)), TextTrimming = TextTrimming.CharacterEllipsis });
-                    var right = new TextBlock { Text = rec.DateText, FontSize = 11, Foreground = UiHelpers.Brush(UiHelpers.Hex(95, 99, 104)), VerticalAlignment = VerticalAlignment.Center };
+                    left.Children.Add(new TextBlock { Text = $"{rec.LocationName} · {rec.CropSummary}", FontSize = 11, Foreground = UiHelpers.Brush(Theme.Muted), TextTrimming = TextTrimming.CharacterEllipsis });
+                    var right = new TextBlock { Text = rec.DateText, FontSize = 11, Foreground = UiHelpers.Brush(Theme.Muted), VerticalAlignment = VerticalAlignment.Center };
                     Grid.SetColumn(right, 1);
                     row.Children.Add(left);
                     row.Children.Add(right);
@@ -141,7 +142,7 @@ public sealed partial class HomePage : Page
                     Text = low.Count > 0 ? $"{stats.LowStockCount} barang perlu restok:" : "Daftar stok inventaris teratas:",
                     FontSize = 12,
                     FontWeight = FontWeights.SemiBold,
-                    Foreground = UiHelpers.Brush(low.Count > 0 ? UiHelpers.Hex(183, 28, 28) : UiHelpers.Hex(95, 99, 104)),
+                    Foreground = UiHelpers.Brush(low.Count > 0 ? UiHelpers.Hex(183, 28, 28) : Theme.Muted),
                 });
                 foreach (var it in shown)
                 {
@@ -169,6 +170,7 @@ public sealed partial class HomePage : Page
 
         if (icon is null) { Banner.Visibility = Visibility.Collapsed; return; }
         Banner.Visibility = Visibility.Visible;
+        if (Theme.IsDark) { bg = Color.FromArgb(48, fg.R, fg.G, fg.B); fg = Palette.Lerp(fg, Colors.White, 0.65); }
         Banner.Background = new SolidColorBrush(bg);
         Banner.BorderBrush = new SolidColorBrush(Color.FromArgb(70, fg.R, fg.G, fg.B));
         BannerIconHost.Content = new LucideIcon(icon, 22, new SolidColorBrush(fg));
@@ -215,12 +217,13 @@ public sealed partial class HomePage : Page
         var best = s.Ranking[0];
 
         ChipsHost.Children.Clear();
-        ChipsHost.Children.Add(UiHelpers.Chip(s.Center.ToString(), "map-pin"));
-        ChipsHost.Children.Add(UiHelpers.Chip(ClimateProfile.ZoneOf(t.MeanElevation).ToString(), "mountain"));
-        ChipsHost.Children.Add(UiHelpers.Chip(clim.TypeLabel, "thermometer"));
+        var glassBg = UiHelpers.Hex(255, 255, 255, 40); var glassFg = UiHelpers.Hex(255, 255, 255);
+        ChipsHost.Children.Add(UiHelpers.Chip(s.Center.ToString(), glassBg, glassFg, "map-pin"));
+        ChipsHost.Children.Add(UiHelpers.Chip(ClimateProfile.ZoneOf(t.MeanElevation).ToString(), glassBg, glassFg, "mountain"));
+        ChipsHost.Children.Add(UiHelpers.Chip(clim.TypeLabel, glassBg, glassFg, "thermometer"));
         if (t.Chunks is { } map)
             ChipsHost.Children.Add(UiHelpers.Chip($"{map.Placements.Count} chunk · {t.SideKm:0.#} km · sel {t.CellMeters:0} m",
-                UiHelpers.Hex(224, 240, 226), UiHelpers.Hex(27, 94, 32), "layers"));
+                UiHelpers.Hex(198, 231, 139, 64), UiHelpers.Hex(226, 245, 190), "layers"));
 
         KpiHost.Children.Clear();
         KpiHost.ColumnDefinitions.Clear();
@@ -320,14 +323,34 @@ public sealed partial class HomePage : Page
         SiteHost.Child = site;
     }
 
+    /// <summary>Sky gradient that mirrors the current condition (clear / cloudy / rain / storm / snow, day or night).</summary>
+    private static LinearGradientBrush SkyBrush(int code, bool day, bool known)
+    {
+        (string top, string bottom) = !known ? ("#56688A", "#2A3650")
+            : !day ? (code <= 2 ? ("#25376A", "#0E1630") : ("#2E3650", "#121827"))
+            : code is 0 or 1 ? ("#4C93E8", "#1E4F9C")
+            : code == 2 ? ("#5A8FCB", "#2D5688")
+            : code is 3 or 45 or 48 ? ("#6B7C93", "#3A475B")
+            : code is >= 71 and <= 77 or 85 or 86 ? ("#9DB3C8", "#5B7189")
+            : code >= 95 ? ("#4B3F63", "#211C30")
+            : ("#56688A", "#2A3650");
+        static Color P(string h) => Color.FromArgb(255, Convert.ToByte(h.Substring(1, 2), 16), Convert.ToByte(h.Substring(3, 2), 16), Convert.ToByte(h.Substring(5, 2), 16));
+        var g = new LinearGradientBrush { StartPoint = new Windows.Foundation.Point(0.3, 0), EndPoint = new Windows.Foundation.Point(0.7, 1) };
+        g.GradientStops.Add(new GradientStop { Color = P(top), Offset = 0 });
+        g.GradientStops.Add(new GradientStop { Color = P(bottom), Offset = 1 });
+        return g;
+    }
+
     private void BuildWeather(PlanningSession s)
     {
+        Theme.Force = true;   // the weather card is always a dark, sky-coloured surface
         if (s.Weather is not { } w)
         {
             WeatherIconHost.Content = new LucideIcon(s.IsLoading ? "cloud-sun" : "cloud-off", 40, UiHelpers.Brush(UiHelpers.Hex(140, 150, 144)), 1.75);
             TempText.Text = "–";
             DescText.Text = s.IsLoading ? "Memuat cuaca…" : (s.WeatherError ?? "Cuaca tidak tersedia");
             WeatherStatsHost.Child = null; WeatherSparkHost.Child = null;
+            WeatherCard.Background = SkyBrush(0, true, false); Theme.Force = null;
             OutlookHost.Child = UiHelpers.EmptyState("cloud-off", s.IsLoading ? "Memuat…" : "Prakiraan tidak tersedia", "", s.IsLoading);
             AdvisoryHost.Child = UiHelpers.EmptyState("tractor", s.IsLoading ? "Memuat…" : "Belum ada saran", "Memerlukan data prakiraan cuaca.", s.IsLoading);
             return;
@@ -337,10 +360,11 @@ public sealed partial class HomePage : Page
         var tint = Palette.Rgb(tr, tg, tb);
         WeatherIconHost.Content = new Border
         {
-            Width = 76, Height = 76, CornerRadius = new CornerRadius(22),
-            Background = UiHelpers.Brush(Color.FromArgb(34, tint.R, tint.G, tint.B)),
-            Child = new LucideIcon(w.IconName, 44, UiHelpers.Brush(tint), 1.75) { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center },
+            Width = 72, Height = 72, CornerRadius = new CornerRadius(36),
+            Background = UiHelpers.Brush(Color.FromArgb(46, 255, 255, 255)),
+            Child = new LucideIcon(w.IconName, 40, UiHelpers.Brush(Colors.White), 1.75) { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center },
         };
+        WeatherCard.Background = SkyBrush(c.WeatherCode, c.IsDay, true);
         TempText.Text = $"{c.TempC:0}°C";
         DescText.Text = $"{w.Description} · terasa seperti {Num.F(c.ApparentC)}°";
 
@@ -370,12 +394,13 @@ public sealed partial class HomePage : Page
         var next = w.NextHours(24);
         if (next.Count > 2)
         {
-            var spark = new ChartPanel(90) { AxisLabels = next.Select(h => h.Time.ToString("HH")).ToList(), LabelEvery = 6 };
+            var spark = new ChartPanel(100) { OnDark = true, AxisLabels = next.Select(h => h.Time.ToString("HH")).ToList(), LabelEvery = 6 };
             spark.TipLabels = next.Select(h => h.Time.ToString("ddd HH:mm")).ToList();
-            spark.Series.Add(new ChartSeries { Name = "Suhu", Kind = SeriesKind.Area, Values = next.Select(h => h.TempC).ToArray(), Color = Palette.Rgb(239, 108, 0), Unit = "°C", Format = "0.0" });
+            spark.Series.Add(new ChartSeries { Name = "Suhu", Kind = SeriesKind.Area, Values = next.Select(h => h.TempC).ToArray(), Color = Colors.White, ZeroBased = false, Unit = "°C", Format = "0.0" });
             WeatherSparkHost.Child = spark;
             spark.Render();
         }
+        Theme.Force = null;
 
         var days = new Grid { ColumnSpacing = 8 };
         for (int i = 0; i < w.Daily.Count; i++)
@@ -389,7 +414,7 @@ public sealed partial class HomePage : Page
             col.Children.Add(new TextBlock { Text = $"{Num.F(d.TMax)}° / {Num.F(d.TMin)}°", FontSize = 12, HorizontalAlignment = HorizontalAlignment.Center });
             var rain = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4, HorizontalAlignment = HorizontalAlignment.Center };
             rain.Children.Add(new LucideIcon("droplets", 12, UiHelpers.Brush(Palette.Rgb(38, 139, 210))) { VerticalAlignment = VerticalAlignment.Center });
-            rain.Children.Add(new TextBlock { Text = $"{Num.F(d.PrecipMm, "0.#")} mm", FontSize = 11, Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 95, 99, 104)) });
+            rain.Children.Add(new TextBlock { Text = $"{Num.F(d.PrecipMm, "0.#")} mm", FontSize = 11, Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Theme.Muted) });
             col.Children.Add(rain);
             col.Children.Add(UiHelpers.HBar(double.IsNaN(d.PrecipProbMax) ? 0 : d.PrecipProbMax / 100, Palette.Rgb(38, 139, 210), 4));
             Grid.SetColumn(col, i);

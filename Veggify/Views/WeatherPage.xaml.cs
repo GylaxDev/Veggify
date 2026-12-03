@@ -85,7 +85,7 @@ public sealed partial class WeatherPage : Page
         s.Children.Add(UiHelpers.Caption($"Terasa seperti {Num.F(c.ApparentC)}°  ·  {(c.IsDay ? "siang" : "malam")}  ·  tercatat {c.Time:HH:mm}"));
         if (d is not null)
         {
-            s.Children.Add(new Border { Height = 1, Background = new SolidColorBrush(UiHelpers.Hex(0, 0, 0, 22)), Margin = new Thickness(0, 6, 0, 6) });
+            s.Children.Add(new Border { Height = 1, Background = new SolidColorBrush(Theme.Track), Margin = new Thickness(0, 6, 0, 6) });
             s.Children.Add(UiHelpers.KeyValue("Maks / min hari ini", $"{Num.F(d.TMax)}° / {Num.F(d.TMin)}°", true));
             s.Children.Add(UiHelpers.KeyValue("Terasa (maks / min)", $"{Num.F(d.AppMax)}° / {Num.F(d.AppMin)}°"));
             s.Children.Add(UiHelpers.KeyValue("Matahari terbit", d.Sunrise?.ToString("HH:mm") ?? "–"));
@@ -223,18 +223,18 @@ public sealed partial class WeatherPage : Page
             var d = w.Daily[i];
             var col = new StackPanel { Spacing = 4 };
             col.Children.Add(new TextBlock { Text = i == 0 ? "Hari ini" : d.Date.ToString("ddd"), FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center });
-            col.Children.Add(new TextBlock { Text = d.Date.ToString("d MMM"), FontSize = 11, Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 95, 99, 104)), HorizontalAlignment = HorizontalAlignment.Center });
+            col.Children.Add(new TextBlock { Text = d.Date.ToString("d MMM"), FontSize = 11, Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Theme.Muted), HorizontalAlignment = HorizontalAlignment.Center });
             col.Children.Add(new Veggify.Views.Controls.LucideIcon(WeatherCodes.IconName(d.Code, true), 32, new Microsoft.UI.Xaml.Media.SolidColorBrush(Palette.Rgb(WeatherCodes.IconTint(d.Code, true).R, WeatherCodes.IconTint(d.Code, true).G, WeatherCodes.IconTint(d.Code, true).B)), 1.75) { HorizontalAlignment = HorizontalAlignment.Center });
-            col.Children.Add(new TextBlock { Text = WeatherCodes.Describe(d.Code), FontSize = 11, Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 95, 99, 104)), HorizontalAlignment = HorizontalAlignment.Center, TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap });
+            col.Children.Add(new TextBlock { Text = WeatherCodes.Describe(d.Code), FontSize = 11, Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Theme.Muted), HorizontalAlignment = HorizontalAlignment.Center, TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap });
             col.Children.Add(new TextBlock { Text = $"{Num.F(d.TMax)}° / {Num.F(d.TMin)}°", FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center });
             col.Children.Add(UiHelpers.HBar((d.PrecipMm) / wMax, Palette.Rgb(38, 139, 210), 6));
             col.Children.Add(new TextBlock { Text = $"{Num.F(d.PrecipMm, "0.#")} mm · {Num.F(d.PrecipProbMax, "0", "%")}", FontSize = 11, HorizontalAlignment = HorizontalAlignment.Center });
-            col.Children.Add(new TextBlock { Text = $"💨 {Num.F(d.WindMaxKmh)} km/h {Compass.Name(d.WindDirDominant)}", FontSize = 11, Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 95, 99, 104)), HorizontalAlignment = HorizontalAlignment.Center });
-            col.Children.Add(new TextBlock { Text = $"UV {Num.F(d.UvMax, "0")} · ☀ {Num.F(d.SunshineH, "0.0")} h", FontSize = 11, Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 95, 99, 104)), HorizontalAlignment = HorizontalAlignment.Center });
-            col.Children.Add(new TextBlock { Text = $"ET₀ {Num.F(d.Et0Mm, "0.0")} mm", FontSize = 11, Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 95, 99, 104)), HorizontalAlignment = HorizontalAlignment.Center });
+            col.Children.Add(new TextBlock { Text = $"💨 {Num.F(d.WindMaxKmh)} km/h {Compass.Name(d.WindDirDominant)}", FontSize = 11, Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Theme.Muted), HorizontalAlignment = HorizontalAlignment.Center });
+            col.Children.Add(new TextBlock { Text = $"UV {Num.F(d.UvMax, "0")} · ☀ {Num.F(d.SunshineH, "0.0")} h", FontSize = 11, Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Theme.Muted), HorizontalAlignment = HorizontalAlignment.Center });
+            col.Children.Add(new TextBlock { Text = $"ET₀ {Num.F(d.Et0Mm, "0.0")} mm", FontSize = 11, Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Theme.Muted), HorizontalAlignment = HorizontalAlignment.Center });
             var card = new Border
             {
-                Background = new SolidColorBrush(i == 0 ? UiHelpers.Hex(232, 245, 233) : UiHelpers.Hex(246, 247, 246)),
+                Background = new SolidColorBrush(i == 0 ? Theme.Mint : Theme.Subtle),
                 CornerRadius = new CornerRadius(14), Padding = new Thickness(8, 10, 8, 10), Child = col,
             };
             Grid.SetColumn(card, i);

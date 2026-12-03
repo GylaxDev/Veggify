@@ -8,27 +8,120 @@
             <ResourceDictionary.MergedDictionaries>
                 <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
             </ResourceDictionary.MergedDictionaries>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="VgCanvas" Color="#F4F4F5" />
+                    <SolidColorBrush x:Key="VgSurface" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="VgBorder" Color="#D4D4D8" />
+                    <SolidColorBrush x:Key="VgLine" Color="#E4E4E7" />
+                    <SolidColorBrush x:Key="VgText" Color="#18181B" />
+                    <SolidColorBrush x:Key="VgMuted" Color="#52525B" />
+                    <SolidColorBrush x:Key="VgMint" Color="#DDEFD3" />
+                    <SolidColorBrush x:Key="VgMintHover" Color="#D0E6C4" />
+                    <SolidColorBrush x:Key="VgMintPressed" Color="#C2DDB4" />
+                    <SolidColorBrush x:Key="VgSubtle" Color="#F8F8F9" />
+                    <SolidColorBrush x:Key="VgWell" Color="#EBEBED" />
+                    <SolidColorBrush x:Key="VgHover" Color="#E9E9EC" />
+                    <SolidColorBrush x:Key="VgGlass" Color="#F2FFFFFF" />
+                    <SolidColorBrush x:Key="VgAccent" Color="#1F5130" />
+                    <SolidColorBrush x:Key="VgAccentHover" Color="#2B6B3F" />
+                    <SolidColorBrush x:Key="VgAccentPressed" Color="#163D25" />
+                    <SolidColorBrush x:Key="VgOnAccent" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="AccentButtonBackground" Color="#1F5130" />
+                    <SolidColorBrush x:Key="AccentButtonBackgroundPointerOver" Color="#2B6B3F" />
+                    <SolidColorBrush x:Key="AccentButtonBackgroundPressed" Color="#163D25" />
+                    <SolidColorBrush x:Key="AccentButtonForeground" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="ButtonBackground" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#E9E9EC" />
+                    <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#DDEFD3" />
+                    <SolidColorBrush x:Key="ButtonBorderBrush" Color="#D4D4D8" />
+                    <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="#52525B" />
+                    <SolidColorBrush x:Key="ButtonForeground" Color="#18181B" />
+                    <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="#18181B" />
+                    <SolidColorBrush x:Key="AccentButtonBorderBrush" Color="Transparent" />
+                    <SolidColorBrush x:Key="AccentButtonBorderBrushPointerOver" Color="Transparent" />
+                    <SolidColorBrush x:Key="AccentButtonBorderBrushPressed" Color="Transparent" />
+                    <Color x:Key="VgMintColor">#DDEFD3</Color>
+                    <Color x:Key="VgMintHoverColor">#D0E6C4</Color>
+                    <Color x:Key="VgMintPressedColor">#C2DDB4</Color>
+                    <Color x:Key="VgAccentColor">#1F5130</Color>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="VgCanvas" Color="#111113" />
+                    <SolidColorBrush x:Key="VgSurface" Color="#1B1B1E" />
+                    <SolidColorBrush x:Key="VgBorder" Color="#3A3A40" />
+                    <SolidColorBrush x:Key="VgLine" Color="#2B2B30" />
+                    <SolidColorBrush x:Key="VgText" Color="#F4F4F5" />
+                    <SolidColorBrush x:Key="VgMuted" Color="#A1A1AA" />
+                    <SolidColorBrush x:Key="VgMint" Color="#2A3D2B" />
+                    <SolidColorBrush x:Key="VgMintHover" Color="#324A33" />
+                    <SolidColorBrush x:Key="VgMintPressed" Color="#3A573B" />
+                    <SolidColorBrush x:Key="VgSubtle" Color="#222226" />
+                    <SolidColorBrush x:Key="VgWell" Color="#27272B" />
+                    <SolidColorBrush x:Key="VgHover" Color="#2D2D32" />
+                    <SolidColorBrush x:Key="VgGlass" Color="#F21B1B1E" />
+                    <SolidColorBrush x:Key="VgAccent" Color="#D6F0A5" />
+                    <SolidColorBrush x:Key="VgAccentHover" Color="#E3F6BF" />
+                    <SolidColorBrush x:Key="VgAccentPressed" Color="#BFDD8C" />
+                    <SolidColorBrush x:Key="VgOnAccent" Color="#12301D" />
+                    <SolidColorBrush x:Key="AccentButtonBackground" Color="#D6F0A5" />
+                    <SolidColorBrush x:Key="AccentButtonBackgroundPointerOver" Color="#E3F6BF" />
+                    <SolidColorBrush x:Key="AccentButtonBackgroundPressed" Color="#BFDD8C" />
+                    <SolidColorBrush x:Key="AccentButtonForeground" Color="#12301D" />
+                    <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="#12301D" />
+                    <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="#12301D" />
+                    <SolidColorBrush x:Key="ButtonBackground" Color="#1B1B1E" />
+                    <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#2D2D32" />
+                    <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#2A3D2B" />
+                    <SolidColorBrush x:Key="ButtonBorderBrush" Color="#3A3A40" />
+                    <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="#A1A1AA" />
+                    <SolidColorBrush x:Key="ButtonForeground" Color="#F4F4F5" />
+                    <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="#F4F4F5" />
+                    <SolidColorBrush x:Key="AccentButtonBorderBrush" Color="Transparent" />
+                    <SolidColorBrush x:Key="AccentButtonBorderBrushPointerOver" Color="Transparent" />
+                    <SolidColorBrush x:Key="AccentButtonBorderBrushPressed" Color="Transparent" />
+                    <Color x:Key="VgMintColor">#2A3D2B</Color>
+                    <Color x:Key="VgMintHoverColor">#324A33</Color>
+                    <Color x:Key="VgMintPressedColor">#3A573B</Color>
+                    <Color x:Key="VgAccentColor">#D6F0A5</Color>
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
 
-            <!-- ===== Kaggle-like theme: white canvas, outlined cards, black pill buttons, cream selection ===== -->
+            <!-- ===== Veggify theme (matches the hero banner): forest-green + lime, light and dark; brushes in ThemeDictionaries ===== -->
             <FontFamily x:Key="ContentControlThemeFontFamily">ms-appx:///Assets/Fonts/Figtree_400Regular.ttf#Figtree</FontFamily>
             <CornerRadius x:Key="ControlCornerRadius">18</CornerRadius>
-            <SolidColorBrush x:Key="AccentButtonBackground" Color="#1F1F1F" />
-            <SolidColorBrush x:Key="AccentButtonBackgroundPointerOver" Color="#3B3B3B" />
-            <SolidColorBrush x:Key="AccentButtonBackgroundPressed" Color="#000000" />
-            <SolidColorBrush x:Key="AccentButtonBackgroundDisabled" Color="#C9C9C9" />
-            <SolidColorBrush x:Key="AccentButtonForeground" Color="#FFFFFF" />
-            <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="#FFFFFF" />
-            <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="#FFFFFF" />
             <SolidColorBrush x:Key="AccentButtonBorderBrush" Color="Transparent" />
             <SolidColorBrush x:Key="AccentButtonBorderBrushPointerOver" Color="Transparent" />
             <SolidColorBrush x:Key="AccentButtonBorderBrushPressed" Color="Transparent" />
-            <SolidColorBrush x:Key="ButtonBackground" Color="#FFFFFF" />
-            <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#F3F3F3" />
-            <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#E9E9E9" />
-            <SolidColorBrush x:Key="ButtonBorderBrush" Color="#CFCFCF" />
-            <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="#BDBDBD" />
-            <SolidColorBrush x:Key="ButtonForeground" Color="#202124" />
-            <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="#202124" />
+
+            <!-- Primary button: forest green (light) / lime (dark), independent of the Windows accent colour. -->
+            <Style x:Key="PrimaryButton" TargetType="Button">
+                <Setter Property="Background" Value="{ThemeResource VgAccent}" />
+                <Setter Property="Foreground" Value="{ThemeResource VgOnAccent}" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="Padding" Value="20,8" />
+                <Setter Property="CornerRadius" Value="20" />
+                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="PointerOver"><VisualState.Setters><Setter Target="Bd.Background" Value="{ThemeResource VgAccentHover}" /></VisualState.Setters></VisualState>
+                                        <VisualState x:Name="Pressed"><VisualState.Setters><Setter Target="Bd.Background" Value="{ThemeResource VgAccentPressed}" /></VisualState.Setters></VisualState>
+                                        <VisualState x:Name="Disabled"><VisualState.Setters><Setter Target="Bd.Opacity" Value="0.45" /></VisualState.Setters></VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                                <ContentPresenter Foreground="{TemplateBinding Foreground}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
 
             <Style TargetType="TextBlock">
                 <Setter Property="FontFamily" Value="ms-appx:///Assets/Fonts/Figtree_400Regular.ttf#Figtree" />
@@ -37,7 +130,7 @@
             <!-- Segmented-control button: no theme hover colours; selection is painted from code. -->
             <Style x:Key="SegButton" TargetType="Button">
                 <Setter Property="Background" Value="Transparent" />
-                <Setter Property="Foreground" Value="#5F6368" />
+                <Setter Property="Foreground" Value="{ThemeResource VgMuted}" />
                 <Setter Property="Padding" Value="16,0" />
                 <Setter Property="Height" Value="38" />
                 <Setter Property="CornerRadius" Value="19" />
@@ -55,17 +148,17 @@
             </Style>
 
             <Style x:Key="Card" TargetType="Border">
-                <Setter Property="Background" Value="#FFFFFF" />
+                <Setter Property="Background" Value="{ThemeResource VgSurface}" />
                 <Setter Property="CornerRadius" Value="20" />
                 <Setter Property="Padding" Value="24" />
-                <Setter Property="BorderBrush" Value="#E3E3E3" />
+                <Setter Property="BorderBrush" Value="{ThemeResource VgBorder}" />
                 <Setter Property="BorderThickness" Value="1" />
             </Style>
 
-            <!-- Sidebar entry: cream pill when selected (set from code), light grey on hover. -->
+            <!-- Sidebar entry: mint pill when selected (set from code), light grey on hover. -->
             <Style x:Key="NavButton" TargetType="Button">
                 <Setter Property="Background" Value="Transparent" />
-                <Setter Property="Foreground" Value="#5F6368" />
+                <Setter Property="Foreground" Value="{ThemeResource VgMuted}" />
                 <Setter Property="Padding" Value="18,0" />
                 <Setter Property="Height" Value="54" />
                 <Setter Property="HorizontalAlignment" Value="Stretch" />
@@ -87,16 +180,16 @@
             </Style>
             <Style x:Key="Caption2" TargetType="TextBlock">
                 <Setter Property="FontSize" Value="12" />
-                <Setter Property="Foreground" Value="#5F6368" />
+                <Setter Property="Foreground" Value="{ThemeResource VgMuted}" />
                 <Setter Property="TextWrapping" Value="Wrap" />
             </Style>
             <Style x:Key="CardTitle" TargetType="TextBlock">
                 <Setter Property="FontSize" Value="16" />
                 <Setter Property="FontWeight" Value="SemiBold" />
-                <Setter Property="Foreground" Value="Black" />
+                <Setter Property="Foreground" Value="{ThemeResource VgText}" />
             </Style>
             <Style x:Key="Well" TargetType="Border">
-                <Setter Property="Background" Value="#F0F0F0" />
+                <Setter Property="Background" Value="{ThemeResource VgWell}" />
                 <Setter Property="CornerRadius" Value="14" />
                 <Setter Property="Padding" Value="12" />
                 <Setter Property="MinHeight" Value="140" />

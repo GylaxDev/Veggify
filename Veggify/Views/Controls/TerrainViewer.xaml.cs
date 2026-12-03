@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using Veggify.Services;
 using System.Runtime.InteropServices.WindowsRuntime;
 using Microsoft.UI;
 using Microsoft.UI.Xaml;
@@ -121,11 +122,11 @@ public sealed partial class TerrainViewer : UserControl
         if (!_dragging)
             foreach (var l in _stats.Labels)
             {
-                var tb = new TextBlock { Text = l.Text + " m", FontSize = 10, FontWeight = new Windows.UI.Text.FontWeight { Weight = 500 }, Foreground = new SolidColorBrush(Color.FromArgb(255, 52, 32, 16)) };
+                var tb = new TextBlock { Text = l.Text + " m", FontSize = 10, FontWeight = new Windows.UI.Text.FontWeight { Weight = 500 }, Foreground = new SolidColorBrush(Theme.Ink) };
                 var chip = new Border
                 {
-                    Child = tb, Background = new SolidColorBrush(Color.FromArgb(214, 255, 255, 255)),
-                    BorderBrush = new SolidColorBrush(Color.FromArgb(28, 0, 0, 0)), BorderThickness = new Thickness(1),
+                    Child = tb, Background = new SolidColorBrush(Theme.Glass()),
+                    BorderBrush = new SolidColorBrush(Theme.Grid), BorderThickness = new Thickness(1),
                     CornerRadius = new CornerRadius(8), Padding = new Thickness(5, 1, 5, 1),
                 };
                 Canvas.SetLeft(chip, l.X * k - 16); Canvas.SetTop(chip, l.Y * k - 9);
@@ -163,14 +164,14 @@ public sealed partial class TerrainViewer : UserControl
         double len = meters * dipsPerMeter;
         string label = meters >= 1000 ? $"{meters / 1000:0.#} km" : $"{meters:0} m";
 
-        var bar = new Border { Width = len, Height = 7, BorderBrush = new SolidColorBrush(Color.FromArgb(255, 32, 33, 36)), BorderThickness = new Thickness(2, 0, 2, 2) };
+        var bar = new Border { Width = len, Height = 7, BorderBrush = new SolidColorBrush(Theme.Ink), BorderThickness = new Thickness(2, 0, 2, 2) };
         var panel = new StackPanel { Spacing = 2, HorizontalAlignment = HorizontalAlignment.Center };
-        panel.Children.Add(new TextBlock { Text = label, FontSize = 11, FontWeight = new Windows.UI.Text.FontWeight { Weight = 500 }, HorizontalAlignment = HorizontalAlignment.Center, Foreground = new SolidColorBrush(Color.FromArgb(255, 32, 33, 36)) });
+        panel.Children.Add(new TextBlock { Text = label, FontSize = 11, FontWeight = new Windows.UI.Text.FontWeight { Weight = 500 }, HorizontalAlignment = HorizontalAlignment.Center, Foreground = new SolidColorBrush(Theme.Ink) });
         panel.Children.Add(bar);
         var chip = new Border
         {
-            Child = panel, Background = new SolidColorBrush(Color.FromArgb(220, 255, 255, 255)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(28, 0, 0, 0)), BorderThickness = new Thickness(1),
+            Child = panel, Background = new SolidColorBrush(Theme.Glass()),
+            BorderBrush = new SolidColorBrush(Theme.Grid), BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(12), Padding = new Thickness(12, 6, 12, 7),
         };
         double cw = len + 24 + 4;

@@ -66,8 +66,8 @@ public sealed class TerrainRenderer
     private int _fw, _fh;
 
     public uint Background { get; set; } = Px.Rgb(244, 246, 243);
-    /// <summary>3-D view backdrop: soft cream at the top fading to sage.</summary>
-    public uint BackdropTop { get; set; } = Px.Rgb(247, 245, 238);
+    /// <summary>3-D view backdrop: soft mint at the top fading to sage.</summary>
+    public uint BackdropTop { get; set; } = Px.Rgb(243, 248, 240);
     public uint BackdropBottom { get; set; } = Px.Rgb(222, 232, 222);
     /// <summary>Metres represented by one frame pixel in the top-down map (valid after <see cref="Render"/>).</summary>
     public double MetersPerFramePixel => _t is null || _scale <= 0 ? 0 : _t.SideKm * 1000.0 / _scale;

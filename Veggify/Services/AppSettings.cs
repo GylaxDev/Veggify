@@ -23,6 +23,10 @@ public sealed class AppSettings
 
     public static AppSettings Current { get; } = Load();
 
+    // ----- appearance -----
+    /// <summary>Dark colour scheme (forest-green night palette).</summary>
+    public bool DarkMode { get; set; }
+
     // ----- startup -----
     /// <summary>Page shown at launch: home, plants, weather, inventory, reports.</summary>
     public string StartPage { get; set; } = "home";
@@ -91,7 +95,7 @@ public sealed class AppSettings
         CellMeters = d.CellMeters; ChunksPerSide = d.ChunksPerSide; Exaggeration = d.Exaggeration;
         ShowContours = d.ShowContours; ContourInterval = d.ContourInterval; ShowLabels = d.ShowLabels; ShowChunkBorders = d.ShowChunkBorders;
         ColourBySuitability = d.ColourBySuitability; StartIn3D = d.StartIn3D; ElevationSource = d.ElevationSource;
-        Places = keepPlaces; RecentSearches = keepRecent;   // saved places are data, not preferences
+        Places = keepPlaces; RecentSearches = keepRecent; // DarkMode is kept on reset   // saved places are data, not preferences
         Save();
     }
 

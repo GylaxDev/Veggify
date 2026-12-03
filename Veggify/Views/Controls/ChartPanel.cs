@@ -1,4 +1,5 @@
 using Microsoft.UI.Xaml;
+using Veggify.Services;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
@@ -14,6 +15,8 @@ public sealed class ChartSeries
 {
     public string Name { get; set; } = "";
     public SeriesKind Kind { get; set; }
+    /// <summary>Bars/areas start the axis at zero; set false to zoom on the data range (e.g. a temperature curve).</summary>
+    public bool ZeroBased { get; set; } = true;
     public double[] Values { get; set; } = Array.Empty<double>();
     /// <summary>Lower edge for <see cref="SeriesKind.Band"/> (Values is the upper edge).</summary>
     public double[]? Lower { get; set; }
@@ -45,7 +48,7 @@ public sealed class ChartPanel : Grid
         Stroke = new SolidColorBrush(Color.FromArgb(120, 0, 0, 0)), StrokeThickness = 1, Visibility = Visibility.Collapsed,
     };
 
-    private double _left, _right, _top = 8, _bottom = 20, _plotW, _plotH;
+    private double _left, _right, _top = 20, _bottom = 20, _plotW, _plotH;
 
     public ChartPanel(double height = 160)
     {
@@ -100,7 +103,7 @@ public sealed class ChartPanel : Grid
         {
             foreach (double v in s.Values.Where(v => !double.IsNaN(v))) { min = Math.Min(min, v); max = Math.Max(max, v); }
             if (s.Lower is not null) foreach (double v in s.Lower.Where(v => !double.IsNaN(v))) min = Math.Min(min, v);
-            if (s.Kind is SeriesKind.Bars or SeriesKind.Area) zeroBased = true;
+            if (s.Kind is SeriesKind.Bars or SeriesKind.Area && s.ZeroBased) zeroBased = true;
         }
         if (double.IsInfinity(min)) return (0, 1, 0.25);
         if (zeroBased) min = Math.Min(min, 0);
@@ -108,8 +111,27 @@ public sealed class ChartPanel : Grid
         return secondary ? Nice(min, max, Y2Min, Y2Max) : Nice(min, max, YMin, YMax);
     }
 
+    /// <summary>Vertical gradient of one colour: opaque-ish at the data edge, fading toward the baseline.</summary>
+    private static LinearGradientBrush Fade(Color c, byte top, byte bottom)
+    {
+        var g = new LinearGradientBrush { StartPoint = new Point(0, 0), EndPoint = new Point(0, 1) };
+        g.GradientStops.Add(new GradientStop { Color = Color.FromArgb(top, c.R, c.G, c.B), Offset = 0 });
+        g.GradientStops.Add(new GradientStop { Color = Color.FromArgb(bottom, c.R, c.G, c.B), Offset = 1 });
+        return g;
+    }
+
     // ---------- drawing ----------
+    /// <summary>True when the chart sits on an always-dark surface (weather card): light labels and grid.</summary>
+    public bool OnDark { get; set; }
+
     public void Render()
+    {
+        var prev = Theme.Force;
+        if (OnDark) Theme.Force = true;
+        try { RenderCore(); } finally { Theme.Force = prev; }
+    }
+
+    private void RenderCore()
     {
         _canvas.Children.Clear();
         double w = ActualWidth, h = ActualHeight;
@@ -132,14 +154,14 @@ public sealed class ChartPanel : Grid
         for (double t = a1.Min; t <= a1.Max + a1.Step * 0.01; t += a1.Step)
         {
             double y = Y1(t);
-            _canvas.Children.Add(new Line { X1 = _left, X2 = _left + _plotW, Y1 = y, Y2 = y, Stroke = new SolidColorBrush(Color.FromArgb(28, 0, 0, 0)), StrokeThickness = 1 });
+            _canvas.Children.Add(new Line { X1 = _left, X2 = _left + _plotW, Y1 = y, Y2 = y, Stroke = new SolidColorBrush(Theme.Grid), StrokeThickness = 1 });
             AddText(AxisText(t, a1.Step), 2, y - 7, 10, 0.6);
         }
         if (hasSecondary)
             for (double t = a2.Item1; t <= a2.Item2 + a2.Item3 * 0.01; t += a2.Item3)
                 AddText(AxisText(t, a2.Item3), _left + _plotW + 4, Y2(t) - 7, 10, 0.6);
-        if (!string.IsNullOrEmpty(YUnit)) AddText(YUnit, 2, -1, 9, 0.45);
-        if (hasSecondary && !string.IsNullOrEmpty(Y2Unit)) AddText(Y2Unit, _left + _plotW + 4, -1, 9, 0.45);
+        if (!string.IsNullOrEmpty(YUnit)) AddText(YUnit, 2, -2, 9, 0.5);
+        if (hasSecondary && !string.IsNullOrEmpty(Y2Unit)) AddText(Y2Unit, _left + _plotW + 4, -2, 9, 0.5);
 
         // highlight
         if (Highlight >= 0 && Highlight < n)
@@ -170,7 +192,7 @@ public sealed class ChartPanel : Grid
             if (up.Count < 2) continue;
             foreach (var p in up) pts.Add(p);
             for (int i = lo.Count - 1; i >= 0; i--) pts.Add(lo[i]);
-            _canvas.Children.Add(new Polygon { Points = pts, Fill = new SolidColorBrush(Color.FromArgb(70, s.Color.R, s.Color.G, s.Color.B)) });
+            _canvas.Children.Add(new Polygon { Points = pts, Fill = Fade(s.Color, s.Kind == SeriesKind.Area ? (byte)120 : (byte)85, s.Kind == SeriesKind.Area ? (byte)0 : (byte)35) });
             if (s.Kind == SeriesKind.Area) AddLine(s, up);
         }
         foreach (var s in Series.Where(s => s.Kind == SeriesKind.Bars))
@@ -185,7 +207,7 @@ public sealed class ChartPanel : Grid
                 var bar = new Rectangle
                 {
                     Width = Math.Max(1, bw - 1), Height = Math.Max(1.5, Math.Abs(bottom - top)),
-                    RadiusX = 2.5, RadiusY = 2.5, Fill = new SolidColorBrush(c),
+                    RadiusX = 2.5, RadiusY = 2.5, Fill = Fade(c, 255, 140),
                 };
                 Canvas.SetLeft(bar, X(i) - slot * 0.35 + barIdx * bw);
                 Canvas.SetTop(bar, Math.Min(top, bottom));
@@ -219,7 +241,7 @@ public sealed class ChartPanel : Grid
 
     private void AddText(string text, double x, double y, double size, double opacity)
     {
-        var tb = new TextBlock { Text = text, FontSize = size, Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb((byte)(255 * Math.Clamp(opacity, 0.45, 1.0)), 60, 64, 67)) };
+        var tb = new TextBlock { Text = text, FontSize = size, Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb((byte)(255 * (Theme.Force == true ? 0.9 : Math.Clamp(opacity, 0.45, 1.0))), Theme.ChartText.R, Theme.ChartText.G, Theme.ChartText.B)) };
         Canvas.SetLeft(tb, x); Canvas.SetTop(tb, y);
         _canvas.Children.Add(tb);
     }
